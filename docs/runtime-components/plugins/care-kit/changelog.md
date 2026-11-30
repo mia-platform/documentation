@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.9.4] 2026-11-30
+
+### Security
+
+- [MCRDHCP-97](https://makeitapp.atlassian.net/browse/MCRDHCP-97): Fix CVE-2026-111497 (Node.js Brotli RCE): upgrade the build toolchain (CI `NODE_IMAGE_TAG`, `.nvmrc`, `engines`) from the end-of-life Node.js 20 to Node.js 22, upgrade the nginx base image to `nginx:stable-alpine` with `apk upgrade`, and update vulnerable packages (`highcharts`, `lodash`, `lodash-es`, `path-to-regexp`, `handlebars`, `nanoid`, `postcss`, `js-yaml`, `minimatch`, `rollup` and other transitive dependencies; `jsonpath-plus` in dev mocks)
+
 ## [2.9.3]
 
 - Fix word-break `ck-patient-dashboard`
