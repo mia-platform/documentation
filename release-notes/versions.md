@@ -9,6 +9,17 @@ import Changelog from '@site/src/components/Changelog';
 
 <Changelog>
 
+## [v15.2.2](/release-notes/v15.2.2.mdx)
+
+*Dec 3rd, 2026*
+
+Mia-Platform v15.2.2 includes improvements across the Mia-Platform Suite, in particular:
+
+- **[Product name]**: [highlight of the main feature or improvement].
+- **[Product name]**: [highlight of the main feature or improvement].
+
+[Read the release notes](/release-notes/v15.2.2.mdx)
+
 ## [v15.2.1](/release-notes/v15.2.1.mdx)
 
 *Nov 19th, 2026*
