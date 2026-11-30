@@ -34,5 +34,6 @@ The table shows a compatibility matrix for MongoDB versions support of Marketpla
 | [Files Service](/runtime-components/plugins/files-service/configuration.mdx)                        | ≥ v2.10.1 |   ✅    |   ✅    |   ✅    |   ❌    |
 | [Files Service](/runtime-components/plugins/files-service/configuration.mdx)                        | ≥ v2.9.0  |   ✅    |   ✅    |   ❌    |   ❌    |
 | [Files Service](/runtime-components/plugins/files-service/configuration.mdx)                        | ≥ v2.3.x  |   ❌    |   ❌    |   ❌    |   ❌    |
-| [Notification Manager](/runtime-components/plugins/push-notification-manager/configuration.md)      | v2.x.x    |   ✅    |   ✅    |   ❌    |   ❌    |
+| [Push Notification Manager](/runtime-components/plugins/push-notification-manager/configuration.md) | v2.x.x    |   ✅    |   ✅    |   ❌    |   ❌    |
+| [Notification Manager Service](/runtime-components/plugins/notification-manager-service/10_overview.md) | v2.x.x    |   ✅    |   ✅    |   ✅    |   ✅    |
 
