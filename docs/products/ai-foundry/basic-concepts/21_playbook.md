@@ -6,7 +6,7 @@ sidebar_label: Playbook
 
 # Playbook
 
-A **Playbook** is a catalog resource that describes a conversational, multi-agent flow. It connects [Agents](/products/ai-foundry/basic-concepts/20_agent.md) in a directed graph and attaches the prompts, skills, and spec templates they share. A playbook is what you chat with: the [AI Playground](/products/ai-foundry/overview.md#ai-playground) selects playbooks, not individual agents, and playbooks are what AI Foundry publishes as IDE plugins through **Connections**.
+A **Playbook** is a Catalog resource that describes a conversational, multi-agent flow. It connects [Agents](/products/ai-foundry/basic-concepts/20_agent.md) in a directed graph and attaches the prompts, skills, and spec templates they share. A playbook is what you chat with: the [AI Playground](/products/ai-foundry/overview.md#ai-playground) selects playbooks, not individual agents, and playbooks are what AI Foundry publishes as IDE plugins through **Connections**.
 
 A playbook orchestrates agents *inside a conversation*: a root agent can hand off to sub-agents, and flow controllers run agents one after another, all at once, or repeatedly. For work that must run deterministically outside a conversation (on a schedule, from a webhook, or with human approvals), use an [Agentic Workflow](/products/ai-foundry/basic-concepts/22_workflow.md), which calls playbooks from its steps.
 
@@ -14,7 +14,7 @@ A playbook orchestrates agents *inside a conversation*: a root agent can hand of
 
 ## Playbook reference
 
-Besides the common metadata of every catalog resource (**Title**, **Name**, **Description**, and **Tags**), a playbook has the following spec fields.
+Besides the common metadata of every Catalog resource (**Title**, **Name**, **Description**, and **Tags**), a playbook has the following spec fields.
 
 | Field                    | Type    | Required | Description |
 | ------------------------ | ------- | -------- | ----------- |
