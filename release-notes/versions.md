@@ -11,12 +11,11 @@ import Changelog from '@site/src/components/Changelog';
 
 ## [v15.2.2](/release-notes/v15.2.2.mdx)
 
-*Dec 3rd, 2026*
+*Dec 4th, 2026*
 
-Mia-Platform v15.2.2 includes improvements across the Mia-Platform Suite, in particular:
+Mia-Platform v15.2.2 includes improvements to the Mia-Platform Suite, in particular:
 
-- **[Product name]**: [highlight of the main feature or improvement].
-- **[Product name]**: [highlight of the main feature or improvement].
+- **AI Foundry**: AI Foundry resources now have a **Lifecycle**: track the state of agents, playbooks, prompts, skills and tools, and move them along the transitions defined in the Catalog.
 
 [Read the release notes](/release-notes/v15.2.2.mdx)
 
