@@ -128,6 +128,21 @@ The credentials above are only for pushing items into the Catalog. If your `ibdm
 **On the Mia-Platform PaaS**, the `organization:*` scope must also be included in every token request, in addition to `service_account` and the product-specific scope of the catalog that is `mia:catalog` (e.g. `scope=service_account mia:catalog organization:*`). Without it, the PaaS token endpoint will not issue a usable token.
 :::
 
+## Webhook server
+
+The sources that receive webhooks in run mode (`ibdm run <source>`) start an HTTP server, configured with these variables:
+
+| Variable | Default | Description |
+| :------- | :------ | :---------- |
+| `HTTP_HOST` | `0.0.0.0` | Host the server binds to. |
+| `HTTP_PORT` | `3000` | Port the server binds to, between `1` and `65535`. |
+| `HTTP_MAX_BODY_SIZE` | `4194304` (4 MiB) | Largest request body accepted, in bytes. Larger requests are answered with `413 Request Entity Too Large`. |
+| `DISABLE_STARTUP_MESSAGE` | `true` | When `false`, the server logs the address it listens on at startup. |
+
+The path of the webhook endpoint and the secret used to validate the requests are specific to each source and documented in its page.
+
+The server also exposes the `GET /-/healthz`, `GET /-/ready` and `GET /-/check-up` routes, which answer `200` with the name and the version of `ibdm`, to be used as liveness and readiness probes.
+
 ## Available sources
 
 | Source | Modes | Typical entities |
@@ -138,6 +153,7 @@ The credentials above are only for pushing items into the Catalog. If your `ibdm
 | [GitHub](/requirements/installation-guidelines/catalog/connectors/github.md) | `sync`, `run` (webhooks) | Repositories, workflow runs, access-token requests, workflow dispatches |
 | [GitLab](/requirements/installation-guidelines/catalog/connectors/gitlab.md) | `sync`, `run` (webhooks) | Projects, pipelines, access tokens |
 | [Google Cloud](/requirements/installation-guidelines/catalog/connectors/google-cloud.md) | `sync` (Cloud Asset API), `run` (PubSub) | Cloud resources |
+| [Jenkins](/requirements/installation-guidelines/catalog/connectors/jenkins.md) | `sync` | Controller, folders, multibranch projects, pipelines with their stages, shared libraries, credentials metadata, plugins |
 | [Kubernetes](/requirements/installation-guidelines/catalog/connectors/kubernetes.md) | `sync`, `run` (watch) | Cluster, namespaces, workloads, pods, services, network policies, Helm releases, Traefik ingress routes, cert-manager certificates |
 | [Mia-Platform Console](/requirements/installation-guidelines/catalog/connectors/mia-platform-console.md) | `sync`, `run` (webhooks) | Projects, revisions, services, clusters |
 | [Sonatype Nexus](/requirements/installation-guidelines/catalog/connectors/nexus.md) | `sync`, `run` (webhooks) | Docker images |

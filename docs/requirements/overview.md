@@ -159,6 +159,7 @@ Compatibility matrix:
 | Google Cloud (GCP) | Cloud SaaS |
 | Azure | API version >= 2025-08-01 |
 | Azure DevOps | Cloud SaaS |
+| Jenkins | LTS >= 2.555.1 |
 
 ### Flow
 
