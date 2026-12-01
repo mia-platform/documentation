@@ -48,6 +48,20 @@ Select a lifecycle to open its detail page, which has two sections:
 
 ![Add state dialog](../img/lifecycles_add_state.jpg)
 
+### Delete a state
+
+You can delete a state from a custom lifecycle in **Configuration → Lifecycles**. When you delete a state:
+
+- the state and all transitions to and from it are removed from the lifecycle;
+- the change applies to all the Item Types that use the lifecycle and to their items;
+- items currently in that state are moved to the default state of the lifecycle.
+
+![Delete state dialog](../img/lifecycles_delete_state.png)
+
+:::caution
+When you edit or delete a state, the items that use the lifecycle are updated in the background, so the change may take a while to reach all of them.
+:::
+
 ## Associate a lifecycle with an Item Type
 
 Lifecycles are configured for each Item Type Definition. By default the lifecycle of an Item Type is **Disabled** and its items have no lifecycle state.
@@ -67,8 +81,21 @@ The **Lifecycle** section of the Item Type now shows the **States & transitions*
 
 ![Lifecycle section of an Item Type with the lifecycle enabled](../img/lifecycles_item_type_enabled.png)
 
+### Change the lifecycle of an Item Type
+
+When an Item Type already uses a lifecycle and you select a different one, its items must be moved to the states of the new lifecycle.
+
+1. Open the **Lifecycle** section of the Item Type and click **Edit**.
+2. Select the new **Lifecycle** and continue.
+3. In the **Change lifecycle** dialog, choose a **New state** for each **Current state**. Every state is preset to the default state of the new lifecycle.
+4. Click **Change lifecycle**.
+
+![Change lifecycle dialog](../img/lifecycles_change_lifecycle.png)
+
+Items and their versions move directly to the new state you mapped, ignoring the transitions of either lifecycle.
+
 :::caution
-Changes to a lifecycle are not propagated to the items it is already assigned to: those items keep the lifecycle as it was when it was assigned.
+The migration runs in the background and may take a few minutes. Until it is complete, you cannot edit the items of the Item Type or the new lifecycle.
 :::
 
 ## Change the state of an item
@@ -95,6 +122,12 @@ Keep in mind that:
 - A new item always starts from the default state of its lifecycle.
 - No move is possible from a final state: the menu offers no actions.
 - Backward transitions (e.g. Deprecated → Published) must be defined in the lifecycle, otherwise they are not available on items.
+
+## Lifecycle of AI Foundry resources
+
+[AI Foundry](/products/ai-foundry/overview.md) resources follow a built-in lifecycle defined in the Catalog. Like every built-in lifecycle, it cannot be modified, and it cannot be replaced: you cannot associate a different lifecycle with AI Foundry resources, neither from the Catalog nor from AI Foundry.
+
+From AI Foundry you can only change the state of a resource, along the transitions its lifecycle allows. No approval is needed to change state. For more information, see [Lifecycle](/products/ai-foundry/overview.md#lifecycle) in the AI Foundry overview.
 
 ## Best practices
 

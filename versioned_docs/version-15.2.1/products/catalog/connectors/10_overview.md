@@ -32,7 +32,7 @@ There is no built-in "incremental sync" loop: incremental behavior is achieved b
 
 ## What you can connect
 
-Connectors are available for nine upstream systems, grouped below by the kind of context they bring into the Catalog. Each link points to the source's setup and configuration reference.
+Connectors are available for eleven upstream systems, grouped below by the kind of context they bring into the Catalog. Each link points to the source's setup and configuration reference.
 
 ### Source-code hosting
 
@@ -43,12 +43,24 @@ Connectors are available for nine upstream systems, grouped below by the kind of
 | [Bitbucket](/requirements/installation-guidelines/catalog/connectors/bitbucket.md) | Repositories, pipelines |
 | [Microsoft Azure DevOps](/requirements/installation-guidelines/catalog/connectors/azure-devops.md) | Repositories, teams |
 
+### Continuous integration
+
+| Source | Entities brought into the Catalog |
+| :----- | :-------------------------------- |
+| [Jenkins](/requirements/installation-guidelines/catalog/connectors/jenkins.md) | Controller, folders, multibranch projects, pipelines with their stages, shared libraries, credentials metadata, plugins |
+
 ### Cloud providers
 
 | Source | Entities brought into the Catalog |
 | :----- | :-------------------------------- |
 | [Microsoft Azure](/requirements/installation-guidelines/catalog/connectors/azure.md) | Cloud resources (compute, networking, storage, …) |
-| [Google Cloud](/requirements/installation-guidelines/catalog/connectors/google-cloud.md) | Cloud resources |
+| [Google Cloud](/requirements/installation-guidelines/catalog/connectors/google-cloud.md) | Cloud resources (compute, networking, storage, DNS, GKE, Cloud Run, Cloud SQL, …) |
+
+### Container platforms
+
+| Source | Entities brought into the Catalog |
+| :----- | :-------------------------------- |
+| [Kubernetes](/requirements/installation-guidelines/catalog/connectors/kubernetes.md) | Cluster, namespaces, workloads, pods, services, network policies, Helm releases, Traefik ingress routes, cert-manager certificates |
 
 ### Mia-Platform Console
 

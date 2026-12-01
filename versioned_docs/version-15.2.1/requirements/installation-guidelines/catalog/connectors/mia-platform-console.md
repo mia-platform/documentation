@@ -24,10 +24,10 @@ The commands use every internal mapping of the source. To select only some of th
 
 ### Webhook server (run mode)
 
+The webhook server is configured with the variables shared by every source in run mode (`HTTP_HOST`, `HTTP_PORT`, `HTTP_MAX_BODY_SIZE`, `DISABLE_STARTUP_MESSAGE`), described in [Webhook server](/requirements/installation-guidelines/catalog/connectors/00_overview.md#webhook-server), plus:
+
 | Variable | Description |
 | :------- | :---------- |
-| `HTTP_HOST` | Host the server binds to. |
-| `HTTP_PORT` | Port the server binds to. |
 | `CONSOLE_WEBHOOK_PATH` | Path where webhooks are received. Defaults to `/console/webhook`. |
 | `CONSOLE_WEBHOOK_SECRET` | Shared secret used to validate the `X-Mia-Signature` header on inbound webhooks. |
 
