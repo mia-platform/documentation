@@ -133,6 +133,10 @@ Runs are durable: they survive service restarts and keep the workflow version th
 
 Every AI Foundry resource, such as an agent, a playbook, a prompt, a skill or a tool, has a **History** section in its detail page. It lists all the revisions of the resource, lets you promote a revision to a named version, compare two states with a line-by-line diff, and restore a previous one. History tracking is always on by default for AI Foundry resources. Versioning works as for the items of the Catalog: see [History and Item Versioning](/products/catalog/basic-concepts/65_item-history.md#ai-foundry-resources).
 
+### Lifecycle
+
+AI Foundry resources follow a built-in lifecycle defined in the Catalog, which cannot be modified or replaced. From AI Foundry you can only move a resource between the states that lifecycle allows, with no approval needed. For more information, see [Lifecycles](/products/catalog/basic-concepts/63_lifecycles.md#lifecycle-of-ai-foundry-resources).
+
 ### Observability
 
 Monitor how your agents, playbooks, and exported plugins behave in production from the **Observability** section:
