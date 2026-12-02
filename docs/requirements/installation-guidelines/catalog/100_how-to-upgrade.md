@@ -51,7 +51,7 @@ helm upgrade catalog . \
 
 ## Version-specific upgrade notes
 
-### From 0.5.3-3 to 0.5.12 (Mia-Platform v15.2.0 to v15.2.1)
+### From 0.5.3-3 to 0.5.19 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.
 
@@ -59,6 +59,8 @@ Also note:
 
 - The new optional `catalogWebsite.config.gaMeasurementId` (default empty) enables Google Analytics on the Catalog website. When it is empty, nothing changes.
 - The access-control service now always exposes its HTTP port (service port `80`, named `http`) for the evaluation API and the JWKS, whatever the value of `accessControl.config.externalContext.authorization.enabled`.
+- The new optional `secretStoreService.config.caCert` lets the secret store service trust a certificate issued by an internal CA, in addition to the system roots. Point it to an existing Secret (`secretName`) or ConfigMap (`configMapName`) in the release namespace that holds the PEM bundle under `key` (default `ca.crt`). Set only one of `secretName` and `configMapName`, and keep `key` non-empty, otherwise the chart fails to render.
+- The new optional `catalogEngine.config.apply.maxBodyBytes` (default `null`, which keeps the Catalog Engine default of 16 MiB) sets the largest NDJSON body accepted by the internal bulk apply route; larger bodies are refused with `413`. Requests also pass the API gateway buffer `apiGateway.maxBodyBytes`, so the smaller of the two limits applies.
 
 ### From 0.3.42-0 to 0.5.3-3 (Mia-Platform v15.1.1 to v15.2.0)
 
