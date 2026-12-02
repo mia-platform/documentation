@@ -52,9 +52,13 @@ helm upgrade ai-foundry . \
 
 ## Version-specific upgrade notes
 
-### From 0.5.0 to 0.5.2-preview.2 (Mia-Platform v15.2.0 to v15.2.1)
+### From 0.5.0 to 0.5.2-preview.8 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.
+
+Also note:
+
+- The new optional `secretStoreService.config.caCert` lets the secret store service trust a certificate issued by an internal CA, in addition to the system roots. Point it to an existing Secret (`secretName`) or ConfigMap (`configMapName`) in the release namespace that holds the PEM bundle under `key` (default `ca.crt`). Set only one of `secretName` and `configMapName`, and keep `key` non-empty, otherwise the chart fails to render.
 
 ### From 0.4.83-0 to 0.5.0 (Mia-Platform v15.1.1 to v15.2.0) {#from-0483-0-to-050-mia-platform-v1511-to-v1520}
 
