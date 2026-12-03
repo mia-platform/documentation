@@ -4,16 +4,30 @@ import { confirm } from '@inquirer/prompts'
 
 import versions from '../../versions.json'
 import versionsMap from '../../versionsMap.json'
-import { isCurrentVersionLts, isNextVersionAPatchOfCurrent, updateReleaseNoteLinks, type VersionsMap } from './lib'
+import { satisfies } from 'semver'
+
+import { isCurrentVersionLts, isNextVersionAPatchOfCurrent, releaseNoteVersions, updateReleaseNoteLinks, versionReleaseNoteLinks, type VersionsMap } from './lib'
 
 export const promoteNext = async () => {
   // Update `versionsMap.json`
   let newVersionsMap: VersionsMap = { current: versionsMap.next!, next: null, lts: versionsMap.lts }
   await fs.writeFile('versionsMap.json', `${JSON.stringify(newVersionsMap, null, 2)}\n`)
 
+  // Edit links of the Next version release note: its docs become the Current docs
+  await updateReleaseNoteLinks(versionsMap.next!, `/docs/${versionsMap.next}`, '/docs')
+
   // If needed, delete previous Current version
   const shouldDeleteCurrent = !isCurrentVersionLts() || isNextVersionAPatchOfCurrent()
-  if (!shouldDeleteCurrent) { return }
+  if (!shouldDeleteCurrent) {
+    // The previous Current version stays as an LTS: the release notes of its LTS line link to its docs
+    const ltsRange = versionsMap.lts.find((range) => satisfies(versionsMap.current, range))!
+    for (const version of await releaseNoteVersions()) {
+      if (satisfies(version, ltsRange)) {
+        await versionReleaseNoteLinks(version, versionsMap.current)
+      }
+    }
+    return
+  }
 
   // Delete version doc directory
   try {
@@ -34,10 +48,7 @@ export const promoteNext = async () => {
   // Update 'versions.json'
   const oldCurrentVersionIdx = versions.indexOf(versionsMap.current)
   const newVersions = versions.toSpliced(oldCurrentVersionIdx, 1)
-  fs.writeFile('versions.json', `${JSON.stringify(newVersions, null, 2)}\n`)
-
-  // Edit links
-  await updateReleaseNoteLinks(versionsMap.next!, `/docs/${versionsMap.next}`, '/docs')  
+  await fs.writeFile('versions.json', `${JSON.stringify(newVersions, null, 2)}\n`)
 }
 
 const main = async () => {

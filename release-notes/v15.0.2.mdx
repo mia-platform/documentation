@@ -15,23 +15,98 @@ _Oct 13th, 2026_
 
 ## How to update
 
-To move from Mia-Platform v15.0.1 to v15.0.2, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/requirements/installation-guidelines/overview).
+To move from Mia-Platform v15.0.1 to v15.0.2, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/15.0.2/requirements/installation-guidelines/overview).
 
 ### Helm chart versions
 
 | Product | Helm Chart | Version | Upgrade guide |
 |---|---|---|---|
-| **Console** | `mia-console` | `15.0.15-10` | [How to upgrade](/docs/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
+| **Console** | `mia-console` | `15.0.15-10` | [How to upgrade](/docs/15.0.2/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
 
 ### Upgrade notes
 
 #### Console: from 15.0.15-3 to 15.0.15-10
 
-Manual action required before you install the new chart version. See the [Console upgrade guide](/docs/requirements/installation-guidelines/console/self-hosted/how-to-upgrade#from-15015-3-to-15015-10-mia-platform-v1501-to-v1502) for the steps.
+Manual action required before you install the new chart version. See the [Console upgrade guide](/docs/15.0.2/requirements/installation-guidelines/console/self-hosted/how-to-upgrade#from-15015-3-to-15015-10-mia-platform-v1501-to-v1502) for the steps.
 
-### Bill of materials
+## Bill of materials
 
 Click on each chart to expand its full image list.
+
+<details>
+<summary><strong>keycloak-operator v0.5.4</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| nexus.mia-platform.eu/platform/auth/keycloak | 0.3.2-26.6.4-postgres |
+| quay.io/keycloak/keycloak-operator | 26.6.4 |
+
+</details>
+
+<details>
+<summary><strong>keycloak-realm-management v0.1.28</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/adorsys/keycloak-config-cli | latest-26.5.4 |
+
+</details>
+
+<details>
+<summary><strong>services v0.2.65-hotfix.0</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.2 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/core/swagger-aggregator | 3.9.4 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| nexus.mia-platform.eu/platform/services/homepage | 0.3.4 |
+| nexus.mia-platform.eu/platform/services/rbac-management | 0.1.5-hotfix.0 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+
+</details>
+
+<details>
+<summary><strong>catalog v0.3.28</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.2 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/catalog/catalog-engine | 0.7.3 |
+| nexus.mia-platform.eu/catalog/catalog-mcp-server | 0.2.3 |
+| nexus.mia-platform.eu/catalog/catalog-website | 0.3.4 |
+| nexus.mia-platform.eu/catalog/items-consumer | 0.1.0 |
+| nexus.mia-platform.eu/catalog/items-producer | 0.1.0 |
+| nexus.mia-platform.eu/core/swagger-aggregator | 3.9.4 |
+| nexus.mia-platform.eu/data-fabric/stream-processor | 0.8.1-postgres |
+| nexus.mia-platform.eu/p4samd/core/policy-engine | v0.9.0 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| nexus.mia-platform.eu/plugins/smtp-mail-notification-service | 3.5.1 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+
+</details>
+
+<details>
+<summary><strong>ai-foundry v0.4.79</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.2 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-bff | 0.3.3 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-website | 0.7.3 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+
+</details>
 
 <details>
 <summary><strong>mia-console v15.0.15-10</strong></summary>

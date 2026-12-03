@@ -29,9 +29,87 @@ To move from Mia-Platform v15.1.0 to v15.1.1, update the Helm charts listed belo
 
 No manual action required: install the new chart version.
 
-### Bill of materials
+## Bill of materials
 
 Click on each chart to expand its full image list.
+
+<details>
+<summary><strong>keycloak-operator v0.6.1</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| nexus.mia-platform.eu/platform/auth/keycloak | 0.3.2-26.6.4-postgres |
+| quay.io/keycloak/keycloak-operator | 26.6.4 |
+
+</details>
+
+<details>
+<summary><strong>keycloak-realm-management v0.1.35</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/adorsys/keycloak-config-cli | latest-26.5.4 |
+
+</details>
+
+<details>
+<summary><strong>services v0.3.16</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.3 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/core/swagger-aggregator | 3.9.4 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| nexus.mia-platform.eu/platform/services/homepage | 0.4.5 |
+| nexus.mia-platform.eu/platform/services/rbac-management | 0.3.3 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+| docker.io/alpine/psql | 18.4 |
+| docker.io/curlimages/curl | 8.11.1 |
+
+</details>
+
+<details>
+<summary><strong>catalog v0.3.42-0</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/apache/kafka | 4.2.0 |
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.3 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/catalog/catalog-engine | 0.8.0 |
+| nexus.mia-platform.eu/catalog/catalog-mcp-server | 0.2.3 |
+| nexus.mia-platform.eu/catalog/catalog-website | 0.4.1 |
+| nexus.mia-platform.eu/catalog/items-consumer | 0.2.0 |
+| nexus.mia-platform.eu/catalog/items-producer | 0.2.0 |
+| nexus.mia-platform.eu/core/swagger-aggregator | 3.9.4 |
+| nexus.mia-platform.eu/data-fabric/stream-processor | 0.8.1-postgres |
+| nexus.mia-platform.eu/p4samd/core/policy-engine | v0.9.0 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| nexus.mia-platform.eu/plugins/smtp-mail-notification-service | 3.5.1 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+
+</details>
+
+<details>
+<summary><strong>ai-foundry v0.4.83-0</strong></summary>
+
+| Image repository | Version |
+|---|:---:|
+| docker.io/redis | 8.4.0 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.7.4 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-bff | 0.3.3 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-website | 0.7.4 |
+| nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
+| quay.io/docling-project/docling-serve-cpu | v1.24.0 |
+
+</details>
 
 <details>
 <summary><strong>mia-console v15.1.0-4</strong></summary>

@@ -157,12 +157,25 @@ Release notes are inside `release-notes` folder and are excluded from the docume
 To create a new release note, run the related script with `yarn release-note <version>`.
 
 The script:
-1. creates a new file with the name of the new version, i.e. `v14.5.8`, in the `release-notes/` folder. This file contains the complete release notes for the version.
-2.  creates a new file in `src/config/release-notes`. This file creates an accordion-summary for the release note page, see [accordion component](#accordion-component) for more information.
-   
-Then, manually add the sidebar element corresponding to the new release note in `sidebarsReleaseNotes.js` file.
+1. creates a new file with the name of the new version, i.e. `v15.2.2`, in the `release-notes/` folder, from the template `scripts/release-notes/release-note-unreleased.mdx`. It fills in the new version and the previous one (the highest existing release note lower than the new version) and sets the docs links as described below.
+2. creates a new file in `src/config/release-notes`. This file creates an accordion-summary for the release note page, see [accordion component](#accordion-component) for more information.
 
-If the new release note corresponds to the next version, all links must use the `/docs/next/...` path.
+Then:
+- manually add the sidebar element corresponding to the new release note in `sidebarsReleaseNotes.js` file;
+- fill in the date, the chart versions, the upgrade notes and the product sections;
+- in the **How to update** section, keep only the charts whose version changed since the previous release;
+- in the **Bill of materials** section, keep every chart of the version: for a chart that did not change, copy its block from the previous release note.
+
+#### Links to the documentation
+
+The links of a release note depend on its version, as set in `versionsMap.json` and `versions.json`:
+- a version newer than the current one (the next version, or a version not created yet) links to its own versioned docs, with the `/docs/<version>/...` path, for example `/docs/15.2.2/requirements/installation-guidelines/overview`;
+- a version of an LTS line that does not contain the current version links to the docs of that line, with the `/docs/<LTS version>/...` path, where `<LTS version>` is the version of that line in `versions.json`. For example, with the LTS line `15.1.x` published as `15.1.1`, the release notes of v15.1.0 and v15.1.1 link to `/docs/15.1.1/...`;
+- any other version links to the current docs, with the `/docs/...` path. Never use `/docs/<current version>/...`: the current version is served without the version segment, so that path does not exist.
+
+`yarn release-note` applies this rule to the new release note. `yarn versions` keeps the links right afterwards (see [Manage documentation versions](#manage-documentation-versions)):
+- when the next version is promoted to current, its `/docs/<version>/...` links become `/docs/...`. If the previous current version stays as an LTS, the `/docs/...` links of the release notes of its LTS line become `/docs/<previous current version>/...`;
+- when an LTS line gets a new patch, the `/docs/<old patch>/...` links of every release note become `/docs/<new patch>/...`, because the docs of the line are now published under the new patch.
 
 ### Manage documentation versions
 

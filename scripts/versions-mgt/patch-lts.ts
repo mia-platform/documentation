@@ -6,6 +6,7 @@ import { inc, satisfies } from 'semver'
 import versions from '../../versions.json'
 import versionsMap from '../../versionsMap.json'
 import type { SelectChoice } from '.'
+import { releaseNoteVersions, updateReleaseNoteLinks } from './lib'
 
 const buildLtsOptions = (): SelectChoice<[string, string]>[] => {
   return versionsMap.lts.map((range) => {
@@ -75,6 +76,11 @@ Continue?`
   // Edit 'versions.json' file
   let nextVersions = versions.map((version) => version === curLtsPatch ? nextLtsPatch : version)
   await fs.writeFile('versions.json', `${JSON.stringify(nextVersions, null, 2)}\n`)
+
+  // Edit links: the release notes of this LTS line link to its docs, now published as the new patch
+  for (const version of await releaseNoteVersions()) {
+    await updateReleaseNoteLinks(version, `/docs/${curLtsPatch}/`, `/docs/${nextLtsPatch}/`)
+  }
 }
 
 export default main
