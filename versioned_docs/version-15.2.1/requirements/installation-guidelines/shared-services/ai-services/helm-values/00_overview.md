@@ -181,8 +181,8 @@ The Deployment-based components (`apiGateway`, `accessControl`, `litellmProxy`, 
 | `accessControl` | `false` | `nexus.mia-platform.eu/platform/auth/access-control/ext-authz:0.2.2-nocache` | `100m` / `128Mi` | `500m` / `256Mi` |
 | `litellmProxy` | `true` | `docker.litellm.ai/berriai/litellm:v1.103.1` | `250m` / `768Mi` | `1000m` / `2Gi` |
 | `doclingService` | `true` | `quay.io/docling-project/docling-serve-cpu:v1.36.0` | `1` / `1Gi` | `4` / `6Gi` |
-| `memoryService` | `false` | `nexus.mia-platform.eu/ai-services/memory-service:0.1.0` | `50m` / `128Mi` | `500m` / `512Mi` |
-| `secretStoreService` | `false` | `nexus.mia-platform.eu/ai-resources/secret-store-service:0.1.1` | `50m` / `64Mi` | `500m` / `256Mi` |
+| `memoryService` | `false` | `nexus.mia-platform.eu/ai-services/memory-service:0.1.1` | `50m` / `128Mi` | `500m` / `512Mi` |
+| `secretStoreService` | `false` | `nexus.mia-platform.eu/ai-resources/secret-store-service:0.1.3` | `50m` / `64Mi` | `500m` / `256Mi` |
 | `temporalFrontend`, `temporalHistory`, `temporalMatching`, `temporalWorker` | follows `temporal.enabled` (`true`) | `docker.io/temporalio/server:1.32.0` | `150m` / `256Mi` | `500m` / `512Mi` |
 | `temporalUi` | `true` | `docker.io/temporalio/ui:2.55.0` | `25m` / `64Mi` | `250m` / `256Mi` |
 | `temporalAdminTools` | `true` | `docker.io/temporalio/admin-tools:1.32.0` | `25m` / `64Mi` | `250m` / `256Mi` |
@@ -228,6 +228,7 @@ LiteLLM Proxy, the AI gateway. Served under `basePath` on the API gateway, with 
 | `litellmProxy.config` | object | see below | Raw LiteLLM proxy configuration ([LiteLLM docs](https://docs.litellm.ai/docs/proxy/configs)). |
 | `litellmProxy.config.model_list` | array | `[]` | Models declared in configuration. Provider credentials are referenced as `os.environ/<ENV_VAR_NAME>` (see `secrets.litellmProxyKeys.providerCredentials`). |
 | `litellmProxy.config.litellm_settings.drop_params` | boolean | `true` | LiteLLM `drop_params` setting. |
+| `litellmProxy.config.general_settings.litellm_key_header_name` | string | `"x-mia-ai-gateway-key"` | The only header the proxy reads the virtual or admin key from, as `x-mia-ai-gateway-key: Bearer sk-...`, on every route (`/v1/*`, admin API, `/mcp`). A key in `Authorization`, `x-api-key` or `x-litellm-api-key` does not authenticate, so `Authorization` stays free for the caller's own token towards MCP upstreams. |
 | `litellmProxy.config.general_settings.store_model_in_db` | boolean | `true` | Lets holders of an admin or virtual key register models through the proxy's API, stored in LiteLLM's database. |
 | `litellmProxy.config.general_settings.forward_client_headers_to_llm_api` | boolean | `true` | Forward the caller's headers to the upstream provider. |
 | `litellmProxy.config.general_settings.forward_llm_provider_auth_headers` | boolean | `true` | Forward the caller's provider auth headers (the caller's provider key wins over the configured one). |
@@ -279,6 +280,9 @@ Central store of the tenants' LiteLLM virtual keys (the `gateway-keys` collectio
 | `secretStoreService.config.storeAddr` | string | `""` | Address of the external OpenBao or Vault store. Required when enabled. See [Langfuse and OpenBao](/requirements/installation-guidelines/shared-services/ai-services/20_langfuse-and-openbao.md). |
 | `secretStoreService.config.storeKvMount` | string | `"secret"` | KV v2 mount of the store. |
 | `secretStoreService.config.storeNamespace` | string | `""` | `X-Vault-Namespace` sent on every call, for example `console/production/ai-services`. Empty for a store without namespaces. |
+| `secretStoreService.config.caCert.secretName` | string | `""` | Existing Secret holding a PEM CA bundle, for a store whose certificate an internal CA issued. The bundle is trusted on top of the system roots. Set this or `caCert.configMapName`, not both. |
+| `secretStoreService.config.caCert.configMapName` | string | `""` | Existing ConfigMap holding the PEM CA bundle. Set this or `caCert.secretName`, not both. |
+| `secretStoreService.config.caCert.key` | string | `"ca.crt"` | Key of the bundle in the Secret or ConfigMap. Must not be empty when a name is set. |
 | `secretStoreService.config.auth.method` | string | `"approle"` | `approle` (role/secret pair) or `jwt` (the pod's own ServiceAccount token). |
 | `secretStoreService.config.auth.jwt.mount` | string | `"jwt"` | JWT auth mount on the store. Required with `auth.method: jwt`. |
 | `secretStoreService.config.auth.jwt.role` | string | `""` | Role on the store. Required with `auth.method: jwt`. |

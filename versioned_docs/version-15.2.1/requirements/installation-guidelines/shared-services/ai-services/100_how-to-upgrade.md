@@ -63,4 +63,11 @@ helm upgrade ai-services . \
 
 ## Version-specific upgrade notes
 
-No version-specific migration steps required yet.
+### From 0.1.0 to 0.1.1 (Mia-Platform v15.2.0 to v15.2.1)
+
+No manual action required: install the new chart version.
+
+Also note:
+
+- LiteLLM Proxy now reads the virtual or admin key only from the `x-mia-ai-gateway-key` header (`x-mia-ai-gateway-key: Bearer sk-...`), on every route, including `/v1/*`, the admin API and `/mcp`. A key sent in `Authorization`, `x-api-key` or `x-litellm-api-key` no longer authenticates, so `Authorization` stays free for the caller's own token towards MCP upstreams. The header is set by `litellmProxy.config.general_settings.litellm_key_header_name`, and the API gateway lets callers send it.
+- `secretStoreService` can now trust a secret store whose TLS certificate is issued by an internal CA. Put the PEM bundle in a Secret or a ConfigMap and set `secretStoreService.config.caCert.secretName` or `secretStoreService.config.caCert.configMapName` (not both), with `secretStoreService.config.caCert.key` (default `ca.crt`). The CA is trusted on top of the system roots. The chart refuses to render when both names are set, or when a name is set with an empty `key`.
