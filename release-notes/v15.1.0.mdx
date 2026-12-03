@@ -33,7 +33,7 @@ Users can now be invited to tenants directly from the Suite.
 
 ## How to update
 
-To move from Mia-Platform v15.0.2 to v15.1.0, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/requirements/installation-guidelines/overview).
+To move from Mia-Platform v15.0.2 to v15.1.0, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/15.1.1/requirements/installation-guidelines/overview).
 
 :::info
 Starting from this release, Mia-Suite products can also be deployed all within the same namespace. You can either keep the existing multi-namespace deployment or opt for a single-namespace deployment. To learn how to configure this deployment modality, refer to the documentation in the [on-prem-charts repository](https://github.com/mia-platform/on-prem-charts/tree/v15.1.0).
@@ -43,12 +43,12 @@ Starting from this release, Mia-Suite products can also be deployed all within t
 
 | Product | Helm Chart | Version | Upgrade guide |
 |---|---|---|---|
-| **Auth — Keycloak** | `keycloak-operator` | `0.6.1` | [How to upgrade](/docs/requirements/installation-guidelines/shared-services/authn/keycloak/how-to-upgrade) |
-| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.35` | [How to upgrade](/docs/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
-| **Homepage & RBAC** | `services` | `0.3.16` | [How to upgrade](/docs/requirements/installation-guidelines/shared-services/services/how-to-upgrade) |
-| **Catalog** | `catalog` | `0.3.42-0` | [How to upgrade](/docs/requirements/installation-guidelines/catalog/how-to-upgrade) |
-| **AI Foundry** | `ai-foundry` | `0.4.83-0` | [How to upgrade](/docs/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
-| **Console** | `mia-console` | `15.1.0` | [How to upgrade](/docs/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
+| **Auth — Keycloak** | `keycloak-operator` | `0.6.1` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/shared-services/authn/keycloak/how-to-upgrade) |
+| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.35` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
+| **Homepage & RBAC** | `services` | `0.3.16` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/shared-services/services/how-to-upgrade) |
+| **Catalog** | `catalog` | `0.3.42-0` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/catalog/how-to-upgrade) |
+| **AI Foundry** | `ai-foundry` | `0.4.83-0` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
+| **Console** | `mia-console` | `15.1.0` | [How to upgrade](/docs/15.1.1/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
 
 ### Upgrade notes
 
@@ -62,11 +62,11 @@ No manual action required: install the new chart version.
 
 #### Homepage & RBAC: from 0.2.65-hotfix.0 to 0.3.16
 
-Manual action required before you install the new chart version. See the [Homepage & RBAC upgrade guide](/docs/requirements/installation-guidelines/shared-services/services/how-to-upgrade#from-0265-hotfix0-to-0316-mia-platform-v1502-to-v1510) for the steps.
+Manual action required before you install the new chart version. See the [Homepage & RBAC upgrade guide](/docs/15.1.1/requirements/installation-guidelines/shared-services/services/how-to-upgrade#from-0265-hotfix0-to-0316-mia-platform-v1502-to-v1510) for the steps.
 
 #### Catalog: from 0.3.28 to 0.3.42-0
 
-Manual action required before you install the new chart version. See the [Catalog upgrade guide](/docs/requirements/installation-guidelines/catalog/how-to-upgrade#from-0328-to-0342-0-mia-platform-v1502-to-v1510) for the steps.
+Manual action required before you install the new chart version. See the [Catalog upgrade guide](/docs/15.1.1/requirements/installation-guidelines/catalog/how-to-upgrade#from-0328-to-0342-0-mia-platform-v1502-to-v1510) for the steps.
 
 #### AI Foundry: from 0.4.79 to 0.4.83-0
 
@@ -74,9 +74,9 @@ No manual action required: install the new chart version.
 
 #### Console: from 15.0.15-10 to 15.1.0
 
-Manual action required before you install the new chart version. See the [Console upgrade guide](/docs/requirements/installation-guidelines/console/self-hosted/how-to-upgrade#from-15015-10-to-1510-mia-platform-v1502-to-v1510) for the steps.
+Manual action required before you install the new chart version. See the [Console upgrade guide](/docs/15.1.1/requirements/installation-guidelines/console/self-hosted/how-to-upgrade#from-15015-10-to-1510-mia-platform-v1502-to-v1510) for the steps.
 
-### Bill of materials
+## Bill of materials
 
 Click on each chart to expand its full image list.
 

@@ -18,7 +18,7 @@
             "- `0.8.0-no-db` - supported caches: **FarmData**, **HTTP REST**",
             "The `0.8.0` and `0.8.0-mongodb` tags are functionally equivalent and point to the same build.",
             "This minor release adds **PostgreSQL as a cache** option (when using the new `0.8.0-postgres` image) and **SSL mode** support for cache connections.",
-            "Check the service [changelog](/docs/products/fast_data_v2/stream_processor/changelog) for the full list of changes."
+            "Check the service [changelog](/docs/15.0.2/products/fast_data_v2/stream_processor/changelog) for the full list of changes."
           ]
         },
         {
@@ -28,7 +28,7 @@
             "`v0.7.2` moves cache key string validation exclusively to the MongoDB cache layer.",
             "`v0.7.1` adds support for **shared/dedicated DLQ producer** and fixes a partition revoke leak. The same fix has also been backported to `v0.6.4`.",
             "`v0.7.0` introduces a **breaking change** in cache key handling: cache index keys are now enforced to be **strings only**. If a non-conforming value (object, array, number, etc.) is provided as a cache key, the Stream Processor will either crash or terminate the operation to the DLQ (if configured). Users relying on Kafka keys as-is or already using plain strings are not affected by this change.",
-            "Check the service [changelog](/docs/products/fast_data_v2/stream_processor/changelog) for the full list of changes."
+            "Check the service [changelog](/docs/15.0.2/products/fast_data_v2/stream_processor/changelog) for the full list of changes."
           ]
         },
         {
@@ -36,7 +36,7 @@
           "description": [
             "The new version `v0.6.3` of _Farm Data_ is available!",
             "This patch release fixes the handling of `MergeStageNoMatchingDocument` errors (error code 13113) in the read-write pipeline, improving resiliency in scenarios where no matching document is found during a merge stage.",
-            "Check the service [changelog](/docs/products/fast_data_v2/farm_data/changelog) for the full list of changes."
+            "Check the service [changelog](/docs/15.0.2/products/fast_data_v2/farm_data/changelog) for the full list of changes."
           ]
         },
         {
@@ -44,7 +44,7 @@
           "description": [
             "The new version `v3.5.2` of _Single View Trigger Generator_ is available!",
             "This patch release updates the heartbeat timer to survive rebalances across batches.",
-            "Check the service [changelog](/docs/runtime-components/plugins/single-view-trigger-generator/changelog) for the full list of changes."
+            "Check the service [changelog](/docs/15.0.2/runtime-components/plugins/single-view-trigger-generator/changelog) for the full list of changes."
           ]
         }
       ],
@@ -68,8 +68,8 @@
         {
           "title": "Console SSO for extensions now backed by Keycloak",
           "description": [
-            "Starting from this release, enabling **Console SSO** for an extension registers it as a client within the `extensibility` [Keycloak](/docs/requirements/installation-guidelines/shared-services/authn/overview) realm, and the *Console SSO* card in the extension detail page now shows additional fields, such as the client's `clientId`.",
-            "If you already configured Console SSO for an extension on a Console version prior to v15, after upgrading you need to disable and re-enable the **Console SSO** toggle, and re-save the **Callback URL**. See the [Console SSO documentation](/docs/products/console/console-extensibility/extension-sso) for the full list of migration steps."
+            "Starting from this release, enabling **Console SSO** for an extension registers it as a client within the `extensibility` [Keycloak](/docs/15.0.2/requirements/installation-guidelines/shared-services/authn/overview) realm, and the *Console SSO* card in the extension detail page now shows additional fields, such as the client's `clientId`.",
+            "If you already configured Console SSO for an extension on a Console version prior to v15, after upgrading you need to disable and re-enable the **Console SSO** toggle, and re-save the **Callback URL**. See the [Console SSO documentation](/docs/15.0.2/products/console/console-extensibility/extension-sso) for the full list of migration steps."
           ]
         }
       ],
@@ -98,7 +98,7 @@
           "description": [
             "When importing column lineage relations via CSV for a Virtual Job, the frontend now **supports** whether the file uses `,` or `;` as delimiter.",
             "This feature is supported starting from v0.5.2 of data-catalog-frontend service.",
-            "For more information about the [Data Catalog Application](/docs/products/data_catalog/overview_data_catalog) and the latest service versions, check out the [compatibility matrix](/docs/products/data_catalog/data_catalog_compatibility_matrix)."
+            "For more information about the [Data Catalog Application](/docs/15.0.2/products/data_catalog/overview_data_catalog) and the latest service versions, check out the [compatibility matrix](/docs/15.0.2/products/data_catalog/data_catalog_compatibility_matrix)."
           ]
         }
       ],
