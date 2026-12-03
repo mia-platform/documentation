@@ -45,7 +45,18 @@ export const releaseNoteVersions = async (): Promise<string[]> => {
     .filter((version): version is string => Boolean(version))
 }
 
-// Links to the current docs: '/docs/...' but not '/docs/<version>/...' or '/docs/next/...'
+/**
+ * Replace a docs link in the major overview pages of the 'release-notes/' directory (current major only),
+ * e.g. 'mia-platform-v15.mdx', which collect the features of several releases and are not versioned.
+ */
+export const updateOverviewLinks = async (oldLink: string, newLink: string) => {
+  const files = await fs.readdir('release-notes')
+  for (const file of files.filter((name) => /^mia-platform-v\d+\.mdx?$/.test(name))) {
+    await rewriteFile(`release-notes/${file}`, (content) => content.replaceAll(oldLink, newLink))
+  }
+}
+
+// Links to the current docs:'/docs/...' but not '/docs/<version>/...' or '/docs/next/...'
 const currentDocsLink = /\/docs\/(?!(?:\d+\.\d+\.\d+|next)\/)/g
 
 /**
