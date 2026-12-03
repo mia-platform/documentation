@@ -174,8 +174,8 @@ The links of a release note depend on its version, as set in `versionsMap.json` 
 - any other version links to the current docs, with the `/docs/...` path. Never use `/docs/<current version>/...`: the current version is served without the version segment, so that path does not exist.
 
 `yarn release-note` applies this rule to the new release note. `yarn versions` keeps the links right afterwards (see [Manage documentation versions](#manage-documentation-versions)):
-- when the next version is promoted to current, its `/docs/<version>/...` links become `/docs/...`. If the previous current version stays as an LTS, the `/docs/...` links of the release notes of its LTS line become `/docs/<previous current version>/...`;
-- when an LTS line gets a new patch, the `/docs/<old patch>/...` links of every release note become `/docs/<new patch>/...`, because the docs of the line are now published under the new patch.
+- when the next version is promoted to current, its `/docs/<version>/...` links become `/docs/...`, in its release note and in the major overview pages (e.g. `mia-platform-v15.mdx`). If the previous current version stays as an LTS, the `/docs/...` links of the release notes of its LTS line become `/docs/<previous current version>/...`;
+- when an LTS line gets a new patch, the `/docs/<old patch>/...` links of every release note and of the major overview pages become `/docs/<new patch>/...`, because the docs of the line are now published under the new patch.
 
 ### Manage documentation versions
 
