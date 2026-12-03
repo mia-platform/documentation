@@ -89,6 +89,14 @@ All imports are safe to run in any order and any number of times, the `no-delete
 
 ## Chart version migration notes
 
+### From 0.1.55 to 0.1.56 (Mia-Platform v15.2.1 to v15.2.2)
+
+No manual action required: install the new chart version.
+
+Also note:
+
+- With `products.aiFoundry: true`, the `ai-foundry-provisioner` client now carries the `ai-foundry-internal-api` audience. The AI Foundry chart `0.5.3-beta.3` uses it for the provisioner calls to `ai-foundry-be` (`aiFoundryProvisioner.audience`): see the AI Foundry upgrade guide.
+
 ### From 0.1.35 to 0.1.55 (Mia-Platform v15.1.1 to v15.2.0)
 
 1. If `products.authz` is enabled, add the `<realmId>_scim-client-secret` entry (for example `mia-platform_scim-client-secret`) to the Keycloak vault through the Keycloak chart `vault.*` values before you import the realm. The chart now always creates the `scim-client` client with `products.authz: true`, and the client reads its secret from `${vault.scim-client-secret}`.

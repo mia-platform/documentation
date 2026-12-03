@@ -51,6 +51,10 @@ helm upgrade catalog . \
 
 ## Version-specific upgrade notes
 
+### From 0.5.19 to 0.5.20-beta.0 (Mia-Platform v15.2.1 to v15.2.2)
+
+No manual action required: install the new chart version.
+
 ### From 0.5.3-3 to 0.5.19 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.

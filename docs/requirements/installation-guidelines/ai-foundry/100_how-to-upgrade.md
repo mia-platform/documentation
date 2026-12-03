@@ -52,6 +52,22 @@ helm upgrade ai-foundry . \
 
 ## Version-specific upgrade notes
 
+### From 0.5.2-preview.8 to 0.5.3-beta.3 (Mia-Platform v15.2.1 to v15.2.2)
+
+1. If `catalogUrl` is set, review the new `aiFoundryProvisioner.seedRegisteredViaApply` value (default `true`) before you upgrade. With it on, the provisioner seeds MCP servers, models and LLM credentials through the Catalog bulk apply, like every other shipped item, and the first seeding pass after the upgrade resets the `metadata.state` of each of these items to the one in its manifest: items in `draft` become `published`, and a state an administrator chose is reset too. Before you upgrade, run the provisioner with `--seed --dry-run` and the setting on to list the items it would reset, or set the value to `false` until you have reviewed them:
+
+   ```yaml
+   aiFoundryProvisioner:
+     seedRegisteredViaApply: false
+   ```
+
+   The setting takes effect only when `aiFoundryBe` is enabled with `config.litellmBaseUrl`, and `authorizationServer.issuer`, `aiFoundryProvisioner.clientId` and `aiFoundryProvisioner.audience` are all set. The realm must also add the audience to the `ai-foundry-provisioner` client (Realm Management chart `0.1.56` or later). Otherwise the provisioner keeps seeding these items through the `ai-foundry-be` public routes.
+
+Also note:
+
+- The new `aiFoundryProvisioner.audience` value (default `ai-foundry-internal-api`) is the audience that `ai-foundry-be` requires, together with the client ID, on every call to `/internal/provisioning`. The chart renders it for both `ai-foundry-be` and the provisioner. While the provisioner token does not carry it, the provisioner keeps the public routes, so the order in which you upgrade AI Foundry and Realm Management does not matter.
+- The new optional `aiFoundryProvisioner.seedTenantConcurrency` (how many tenants a seeding pass works on at once, default `4`) and `aiFoundryProvisioner.seedApplyChunkBytes` (the most bytes one bulk apply request carries, default `1048576`) apply only when `catalogUrl` is set. Keep `seedApplyChunkBytes` under the Catalog gateway `apiGateway.maxBodyBytes` and the catalog-engine `apply.maxBodyBytes`.
+
 ### From 0.5.0 to 0.5.2-preview.8 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.
