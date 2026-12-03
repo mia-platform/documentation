@@ -374,6 +374,9 @@ Credential store in front of OpenBao, holding the credentials configured in AI F
 |---|---|---|---|
 | `secretStoreService.enabled` | boolean | `true` | Deploy the secret store service. |
 | `secretStoreService.config.storeAddr` | string | `""` | **Required** while enabled: address of OpenBao (e.g. `https://openbao.your-domain.com`). |
+| `secretStoreService.config.caCert.secretName` | string | `""` | Existing Secret in the release namespace holding the PEM bundle of the internal CA that issued the store certificate, trusted on top of the image's public roots. Set this or `configMapName`, not both. Without it, a store with a certificate issued by an internal CA is unreachable (`tls: unknown certificate authority`) and `/-/ready` fails. |
+| `secretStoreService.config.caCert.configMapName` | string | `""` | Existing ConfigMap in the release namespace holding the PEM bundle. Alternative to `secretName`: setting both makes the chart fail to render. |
+| `secretStoreService.config.caCert.key` | string | `"ca.crt"` | Entry of the Secret or ConfigMap that holds the PEM bundle. Must not be empty when `secretName` or `configMapName` is set, otherwise the chart fails to render. |
 | `secretStoreService.config.auth.method` | string | `"approle"` | `approle` uses the pair in `secrets.secretStoreServiceKeys`; `jwt` logs in with the pod ServiceAccount and needs a store whose JWT mount trusts the cluster OIDC issuer. |
 | `secretStoreService.config.auth.jwt.role` | string | `""` | Store role bound to this namespace's ServiceAccount. Required with `auth.method: jwt`. |
 

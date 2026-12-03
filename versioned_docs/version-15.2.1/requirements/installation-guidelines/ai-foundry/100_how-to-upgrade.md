@@ -52,7 +52,7 @@ helm upgrade ai-foundry . \
 
 ## Version-specific upgrade notes
 
-### From 0.5.0 to 0.5.2-preview.8 (Mia-Platform v15.2.0 to v15.2.1)
+### From 0.5.0 to 0.5.2 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.
 
