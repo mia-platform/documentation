@@ -6,7 +6,7 @@ import versions from '../../versions.json'
 import versionsMap from '../../versionsMap.json'
 import { satisfies } from 'semver'
 
-import { isCurrentVersionLts, isNextVersionAPatchOfCurrent, releaseNoteVersions, updateReleaseNoteLinks, versionReleaseNoteLinks, type VersionsMap } from './lib'
+import { isCurrentVersionLts, isNextVersionAPatchOfCurrent, releaseNoteVersions, updateOverviewLinks, updateReleaseNoteLinks, versionReleaseNoteLinks, type VersionsMap } from './lib'
 
 export const promoteNext = async () => {
   // Update `versionsMap.json`
@@ -15,6 +15,8 @@ export const promoteNext = async () => {
 
   // Edit links of the Next version release note: its docs become the Current docs
   await updateReleaseNoteLinks(versionsMap.next!, `/docs/${versionsMap.next}`, '/docs')
+  // ...and so do the links to them in the major overview pages
+  await updateOverviewLinks(`/docs/${versionsMap.next}/`, '/docs/')
 
   // If needed, delete previous Current version
   const shouldDeleteCurrent = !isCurrentVersionLts() || isNextVersionAPatchOfCurrent()

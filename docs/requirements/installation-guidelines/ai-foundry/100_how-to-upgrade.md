@@ -68,7 +68,7 @@ Also note:
 - The new `aiFoundryProvisioner.audience` value (default `ai-foundry-internal-api`) is the audience that `ai-foundry-be` requires, together with the client ID, on every call to `/internal/provisioning`. The chart renders it for both `ai-foundry-be` and the provisioner. While the provisioner token does not carry it, the provisioner keeps the public routes, so the order in which you upgrade AI Foundry and Realm Management does not matter.
 - The new optional `aiFoundryProvisioner.seedTenantConcurrency` (how many tenants a seeding pass works on at once, default `4`) and `aiFoundryProvisioner.seedApplyChunkBytes` (the most bytes one bulk apply request carries, default `1048576`) apply only when `catalogUrl` is set. Keep `seedApplyChunkBytes` under the Catalog gateway `apiGateway.maxBodyBytes` and the catalog-engine `apply.maxBodyBytes`.
 
-### From 0.5.0 to 0.5.2-preview.8 (Mia-Platform v15.2.0 to v15.2.1)
+### From 0.5.0 to 0.5.2 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.
 

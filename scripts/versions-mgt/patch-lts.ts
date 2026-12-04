@@ -6,7 +6,7 @@ import { inc, satisfies } from 'semver'
 import versions from '../../versions.json'
 import versionsMap from '../../versionsMap.json'
 import type { SelectChoice } from '.'
-import { releaseNoteVersions, updateReleaseNoteLinks } from './lib'
+import { releaseNoteVersions, updateOverviewLinks, updateReleaseNoteLinks } from './lib'
 
 const buildLtsOptions = (): SelectChoice<[string, string]>[] => {
   return versionsMap.lts.map((range) => {
@@ -81,6 +81,7 @@ Continue?`
   for (const version of await releaseNoteVersions()) {
     await updateReleaseNoteLinks(version, `/docs/${curLtsPatch}/`, `/docs/${nextLtsPatch}/`)
   }
+  await updateOverviewLinks(`/docs/${curLtsPatch}/`, `/docs/${nextLtsPatch}/`)
 }
 
 export default main
