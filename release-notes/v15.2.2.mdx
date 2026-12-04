@@ -28,23 +28,23 @@ To move from Mia-Platform v15.2.1 to v15.2.2, update the Helm charts listed belo
 
 | Product | Helm Chart | Version | Upgrade guide |
 |---|---|---|---|
-| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.56` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
-| **Catalog** | `catalog` | `0.5.20-beta.0` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/catalog/how-to-upgrade) |
-| **AI Foundry** | `ai-foundry` | `0.5.3-beta.3` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
+| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.57` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
+| **Catalog** | `catalog` | `0.5.20-preview.0` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/catalog/how-to-upgrade) |
+| **AI Foundry** | `ai-foundry` | `0.5.3-preview.0` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
 
 ### Upgrade notes
 
-#### Auth — Realm Management: from 0.1.55 to 0.1.56
+#### Auth — Realm Management: from 0.1.55 to 0.1.57
 
 No manual action required: install the new chart version.
 
-#### Catalog: from 0.5.19 to 0.5.20-beta.0
+#### Catalog: from 0.5.19 to 0.5.20-preview.0
 
 No manual action required: install the new chart version.
 
-#### AI Foundry: from 0.5.2-preview.8 to 0.5.3-beta.3
+#### AI Foundry: from 0.5.2 to 0.5.3-preview.0
 
-Manual action required before you install the new chart version. See the [AI Foundry upgrade guide](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade#from-052-preview8-to-053-beta3-mia-platform-v1521-to-v1522) for the steps.
+Manual action required before you install the new chart version. See the [AI Foundry upgrade guide](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade#from-052-to-053-preview0-mia-platform-v1521-to-v1522) for the steps.
 
 ## Bill of materials
 
@@ -61,7 +61,7 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>keycloak-realm-management v0.1.56</strong></summary>
+<summary><strong>keycloak-realm-management v0.1.57</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
@@ -89,7 +89,7 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>catalog v0.5.20-beta.0</strong></summary>
+<summary><strong>catalog v0.5.20-preview.0</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
@@ -113,7 +113,7 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>ai-foundry v0.5.3-beta.3</strong></summary>
+<summary><strong>ai-foundry v0.5.3-preview.0</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
@@ -153,7 +153,7 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>mia-console v15.2.0-1</strong></summary>
+<summary><strong>mia-console v15.2.0-4</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
@@ -181,7 +181,7 @@ Click on each chart to expand its full image list.
 | nexus.mia-platform.eu/console/scripts/marketplace-sync | 10.11.1 |
 | nexus.mia-platform.eu/console/scripts/mia-assistant-embeddings-importer | 15.2.0-text-embedding-3-large |
 | nexus.mia-platform.eu/console/scripts/software-catalog-sync | 0.7.30 |
-| nexus.mia-platform.eu/console/scripts/version-upgrader | 11.2.2 |
+| nexus.mia-platform.eu/console/scripts/version-upgrader | 11.2.2-hotfix.0 |
 | nexus.mia-platform.eu/console/tenant-overview | 4.2.2 |
 | nexus.mia-platform.eu/core/authorization-service | 2.4.3 |
 | nexus.mia-platform.eu/core/client-credentials | 3.4.1 |

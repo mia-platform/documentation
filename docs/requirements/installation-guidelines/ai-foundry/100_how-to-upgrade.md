@@ -52,7 +52,7 @@ helm upgrade ai-foundry . \
 
 ## Version-specific upgrade notes
 
-### From 0.5.2-preview.8 to 0.5.3-beta.3 (Mia-Platform v15.2.1 to v15.2.2)
+### From 0.5.2 to 0.5.3-preview.0 (Mia-Platform v15.2.1 to v15.2.2)
 
 1. If `catalogUrl` is set, review the new `aiFoundryProvisioner.seedRegisteredViaApply` value (default `true`) before you upgrade. With it on, the provisioner seeds MCP servers, models and LLM credentials through the Catalog bulk apply, like every other shipped item, and the first seeding pass after the upgrade resets the `metadata.state` of each of these items to the one in its manifest: items in `draft` become `published`, and a state an administrator chose is reset too. Before you upgrade, run the provisioner with `--seed --dry-run` and the setting on to list the items it would reset, or set the value to `false` until you have reviewed them:
 
