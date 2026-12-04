@@ -294,6 +294,10 @@ A `post-install`/`post-upgrade` hook Job that seeds and migrates the AI Foundry 
 | `aiFoundryProvisioner.keyId` | string | `""` | `kid` of the client key, when it has one. |
 | `aiFoundryProvisioner.serve.enabled` | boolean | `false` | Run the workload that publishes the client public key at `/.well-known/ai-foundry-provisioner/jwks.json`. Required with a private key, unless `keyPublishedExternally` is `true`. |
 | `aiFoundryProvisioner.keyPublishedExternally` | boolean | `false` | Set when the public key is registered directly in Keycloak instead of fetched from the JWKS URL. |
+| `aiFoundryProvisioner.audience` | string | `"ai-foundry-internal-api"` | Audience that the realm adds to the `ai-foundry-provisioner` client (Realm Management chart `0.1.56` or later). Rendered for `ai-foundry-be`, which requires it with the client ID on every call to `/internal/provisioning`, and for the provisioner, which keeps the `ai-foundry-be` public routes while its token does not carry it. |
+| `aiFoundryProvisioner.seedRegisteredViaApply` | boolean | `true` | Only when `catalogUrl` is set: seed MCP servers, models and LLM credentials through the Catalog bulk apply too, so their `metadata.state` follows the manifest. Takes effect only with `aiFoundryBe` enabled with `config.litellmBaseUrl`, `authorizationServer.issuer`, `clientId` and `audience` set, and the audience on the realm client. The first pass resets the state of every such item: run `--seed --dry-run` first. |
+| `aiFoundryProvisioner.seedTenantConcurrency` | integer | `null` | Only when `catalogUrl` is set: how many tenants a seeding pass works on at once. `null` keeps the provisioner default, `4`. |
+| `aiFoundryProvisioner.seedApplyChunkBytes` | integer | `null` | Only when `catalogUrl` is set: the most bytes one bulk apply request carries. `null` keeps the provisioner default, `1048576` (1 MiB). Keep it under the Catalog gateway `apiGateway.maxBodyBytes` and the catalog-engine `apply.maxBodyBytes`. |
 
 ## aiFoundryWebsite
 

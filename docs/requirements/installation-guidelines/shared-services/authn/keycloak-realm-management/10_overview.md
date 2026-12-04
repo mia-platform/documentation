@@ -120,6 +120,7 @@ templates/
 │   ├── 325-clients-flow.yaml      # products.flow
 │   ├── 330-clients-console.yaml   # products.console
 │   ├── 335-clients-ai-services.yaml # products.aiServices
+│   ├── 340-clients-console-next.yaml # products.consoleNext
 │   ├── 400-roles.yaml
 │   ├── 450-client-scope-mappings.yaml
 │   ├── 500-groups.yaml
