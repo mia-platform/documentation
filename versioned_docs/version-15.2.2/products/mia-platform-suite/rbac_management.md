@@ -37,7 +37,9 @@ The architecture is designed to be decentralized, eliminating single points of f
 
 ## Accessing the Administration section
 
-The RBAC Administration area is only visible to users who are **Admin of a tenant/organization**. When this condition is met, an **Administration** section becomes available from the gear icon in the bottom of the home page, where the admin can configure roles, permissions, and groups.
+The Administration area is only visible to users who are **Admin of a tenant/organization**. When this condition is met, an **Administration** section becomes available from the gear icon in the bottom of the home page, where the admin can configure roles, permissions, and groups.
+
+Superdamin or Organization Admin Users can also access to "Suite" Page with the aim to give high level access role to users (ex grant users to superadmin role).
 
 Since RBAC is **cross-product**, roles and permissions are always tied to a product: the admin chooses the **product** when creating a role, and can **filter** the lists of roles and permissions by product. The available roles depend on the product:
 
@@ -56,11 +58,9 @@ See organization's detail at [Manage users](/products/console/identity-and-acces
 
 ### Catalog & AI Foundry
 
-Catalog and AI Foundry support a potentially unbounded set of roles, permissions, and groups, with maximum granularity for defining fine-grained access to resources.
+Catalog and AI Foundry support a potentially unbounded set of roles, permissions, and groups, with maximum granularity for defining fine-grained access to resources. When adding a permission to a role, the admin must enhance granularity of the pre-configured roles, choosing between two kinds of permissions:
 
-For **Catalog** in particular, when adding a permission to a role, the admin must enhance granularity of the pre-configured roles, choosing between two kinds of permissions:
-
-- **General permissions** — cover generic capabilities such as item type definition management and other non item-specific actions. These are picked by clicking on a **static, predefined list** of possible permissions (available also for AI Foundry).
+- **General permissions** — cover generic capabilities such as item type definition management and other non item-specific actions. These are picked by clicking on a **static, predefined list** of possible permissions.
 - **Item-level permissions** — cover specific actions on items, such as viewing, editing, or executing them. Clicking this option opens a **side panel** where the admin specifies the **group**, **version**, **family**, and **operation** the permission applies to. Based on these selections, the UI automatically composes the correct **permission formula**, which is then assigned to the role (and, from there, to the users or groups holding that role).
 
 ![Item-level permissions](img/item_level_permissions.png)
@@ -81,7 +81,7 @@ Users can be invited directly from the Administration UI, without going through 
 
 ![Invite user](img/invite_user.png)
 
-- An **Organization Admin** invites a user to the organization from the organization-wide user management screen, entering the invitee's email, the tenant to add them to, and, optionally, the **role** they should be assigned — assigning it at invitation time, rather than as a separate step afterwards. *(Before v15.2, this optional assignment was a group rather than a role — see [UX improvements (v15.2)](#ux-improvements-v152) above.)*
+- An **Organization Admin** invites a user to the organization from the organization-wide user management screen, entering the invitee's email, the tenant to add them to, and, optionally, the **group** they should be assigned — assigning it at invitation time, rather than as a separate step afterwards. *(Before v15.2, this optional assignment was a group rather than a role — see [UX improvements (v15.2)](#ux-improvements-v152) above.)*
 - A **Tenant Admin** can add users to their own tenant, but only among users who have already been invited to (and accepted into) the organization by an Organization Admin.
 - Users can be added in **bulk mode**: an Organization Admin can invite several users to the organization at once, and an admin can add several users to a tenant at once, rather than one at a time.
 - The invited user receives an email invitation and must accept it **within 7 days** to become a member of the organization.
@@ -116,6 +116,7 @@ See [Automatic Provisioning via SCIM](/products/mia-platform-suite/scim_provisio
 ![Built-in groups](img/groups_builtin.png)
 
 ![Built-in roles](img/roles_builtin.png)
+
 
 ## Practical example of granularity and access management
 
@@ -203,21 +204,15 @@ To use the AI features of the suite, a **service account** must be assigned one 
 | :---- | :---- |
 | **Administration tenant admin** | Administrator of a specific tenant, with full access to all resources within that tenant. |
 
-## UX improvements (v15.2)
-
-The Administration UI introduces two changes as of v15.2:
-
-- **Role-based permission management** — the permission tree is now focused exclusively on **Roles**: permissions are bundled into roles rather than into groups, and roles can be assigned directly to users and service accounts (including at invitation time, and in bulk). User groups remain available as collections of users to which roles are assigned — see [How to assign roles and permissions](#how-to-assign-roles-and-permissions).
-- **Tenant and service account creation from the UI** — an Organization Admin can now create tenants and service accounts directly from the Administration UI, rather than only via API (deletion of either still requires the API — see [Current limitations](#current-limitations-v1520) below).
 
 <!-- ### Permission matrix for Catalog
 
-| Functional Area | Operational Detail | Super Admin | Admin | Viewer | Item Editor | ITD Editor | Item Publisher | Governor | Item Ingestor |
+| Functional Area | Operational Detail | Super Admin | Admin | Viewer | Item Editor | ITD Editor | Item Publisher | Governor | Item Ingestor | Auditor
 | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- | :---- |
-| **Items** | Management, creation, modification, and deletion of items | **R/W** | **R/W** | **R** | **R/W** | **R** | **W**| **R** | **R/W** |
-| **Governance** | Definition of control rules (scorecards and campaigns) | **R/W/E** | **R/W/E** | **R** | **R/W** | **R** | - | **R/W/E** | - |
-| **Configuration** | Configuration of relationships and connectors for items | **R/W** | **R/W** | **R** | **R/W** | **R** | - | **R** | **R/W** |
-| **ITD** | Modification of type definitions | **R/W** | **R/W** | **R** | **R** | **R/W** | - | **R** | **R** |
+| **Items** | Management, creation, modification, and deletion of items | **R/W** | **R/W** | **R** | **R/W** | **R** | **W**| **R** | **R/W** | **R**
+| **Governance** | Definition of control rules (scorecards and campaigns) | **R/W/E** | **R/W/E** | **R** | **R/W** | **R** | - | **R/W/E** | - | **R**
+| **Configuration** | Configuration of relationships and connectors for items | **R/W** | **R/W** | **R** | **R/W** | **R** | - | **R** | **R/W** | **R**
+| **ITD** | Modification of type definitions | **R/W** | **R/W** | **R** | **R** | **R/W** | - | **R** | **R** | **R**
 
 
 ### Permission matrix for AI Foundry
@@ -239,13 +234,46 @@ The Administration UI introduces two changes as of v15.2:
 | **Connections/Apps & Plugins** | R/W | R | R | - | - |
 | **Data download** | R | R | R | - | - | -->
 
-## Current limitations (v15.2.0)
 
-In this v15 release, the Administration has the following constraints:
+## Suite System Roles
+ 
+The **Suite** section is in the tenant's **Administration** panel. Organization admins and superadmins can access it to manage the identities and system roles of the whole Mia-Platform Suite. The **Users** page lists every person with an identity in the Suite, showing their name, email and the organizations they belong to (a user can belong to more than one). A dash instead of an organization means the user has an account but has not been added to any organization yet. The **Service accounts** page lists the non-human identities, that is, the clients that services, integrations and automations use to access the platform programmatically. Each one shows its client name, client ID and organization. For each **System Role** it shows the product that defines it and what the role grants. System roles can be assigned to both users and service accounts in two ways: open a role from the System roles page and choose who to assign it to, or open a user or service account and assign the role from its detail page.
+ 
+## System roles
+ 
+| Role | Product | Description |
+|---|---|---|
+| Superadmin | Authorization | Bootstrap superadmin for Mia-Platform Authorization. |
+| Organization superadmin | Authorization | Superadmin of an organization. |
+| External context viewer | Authorization | Grants access to the Mia-Platform Authorization External Context gRPC service. |
+| External context subscriber | Authorization | Grants access to the Mia-Platform Authorization External Context gRPC service for context invalidation streaming. |
+| Permissions writer | Authorization | Grants write access to the Mia-Platform Authorization permission registry of an app. |
+| Principals reader | Authorization | Grants read access to the Mia-Platform Authorization principals of an app. |
+| Groups provisioner | Authorization | Grants groups provisioning capabilities. |
+| Users provisioner | Authorization | Grants users provisioning capabilities. |
+ 
 
-- **Roles**: built-in roles cannot be modified or deleted and correspond to those defined in the [Permission Matrix](#permission-matrix) above. Custom roles can be created, modified, and deleted.
-- **Users**: cannot be created. Users can only be **assigned** to existing roles and groups.
-- **Permissions**: not yet customizable in this phase permissions are tied to roles as defined in the matrix and cannot be edited individually.
+## Accepting an invitation without SSO
+ 
+Users whose account is not managed by the organization's identity provider (for example, external collaborators) create their credentials when they accept the invitation.
+ 
+1. **Open the invitation.** In the email *You have been invited to join `<organization>`*, click **Join organization**.
+2. **Sign up.** On the sign-in page, click **Sign up**. Enter first name, last name and **the same email address that received the invitation**, accept the terms and the privacy policy, then click **Sign Up**.
+3. **Verify the email address.** Enter the verification code received by email, or click the link in the email.
+4. **Set a password.** The password must:
+   - be at least 12 characters long;
+   - contain a lowercase letter, an uppercase letter, a number and a symbol;
+   - not contain the username, first name or last name;
+   - differ from the last 10 passwords used.
+5. **Set up an authenticator app.** Scan the QR code with Google Authenticator (or a compatible app) and enter the code the app shows.
+6. **Set a security question.** Choose a question from the list, or write your own, and enter the answer.
+7. **Sign in.** Choose whether to stay signed in. You land on the Mia-Platform home page, in the organization you were invited to.
+:::tip
+If you are already signed in with another account, sign out before opening the invitation link. Otherwise the invitation can't be accepted.
+:::
+
+## Current limitations (v15.2.2)
+
 - **Group scope**: the only scope that can currently be assigned to a group is the **entire tenant**; scoping a group to a specific path or sub-resource is not yet available.
 - **Tenant creation and deletion**: an **Organization Admin** can create tenants directly from the Administration UI, but tenants cannot be deleted from there: deletion is only possible via API.
 - **Service account creation and deletion**: an **Organization Admin** can create service accounts from the Administration UI, but deleting a service account is not possible from there — it must be done via API, see [Registering a service account](#registering-a-service-account) below.
@@ -398,11 +426,13 @@ A successful response looks like:
 
 Use the resulting `access_token` in the `Authorization: Bearer <access_token>` header of every API call. Once it expires (`expires_in`), repeat the token request.
 
+
+
 ## FAQ
 
 ### Who is the Organization Admin and how is this role acquired?
 
-- **PaaS**: the Super Admin is designated via Keycloak (during installation but also afterwards). Organization Admin permissions can instead be assigned at a later stage via the front-end, from the Administration panel, but only after the organization has already been created.
+- **PaaS**: the Super Admin is designated via Keycloak (during installation but also afterwards). Organization Admin permissions can instead be assigned at a later stage via the front-end, from the Administration/Suite, but only after the organization has already been created.
 - **On-Premise**: the Super Admin is appointed at the creation of the organization in Keycloak. Only one organization is possible, so the Super Admin and the Organization Admin roles coincide.
 
 ### How are new users added, and who is authorized to do so?
