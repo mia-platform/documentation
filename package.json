@@ -57,7 +57,7 @@
     "eslint": "^10.16.0",
     "eslint-plugin-react": "^7.37.5",
     "fs-extra": "^11.4.1",
-    "glob": "^14.0.6",
+    "glob": "^15.0.0",
     "gray-matter": "^4.0.3",
     "prettier": "3.10.1",
     "prompts": "^2.4.2",
