@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 2.10.8 - 2026-12-09
+
+### Fixed
+
+- `POST /bulk`: a rejected file no longer terminates the process or leaves the request without a response; the client receives 415, or 503 when the storage upload fails
+
 ## 2.10.6 - 2026-11-13
 
 ### Fixed

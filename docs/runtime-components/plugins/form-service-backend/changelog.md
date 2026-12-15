@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.3] 2026-12-03
+
+### Fixed
+
+- Fixed a regression introduced in 2.1.2 that made every API receiving a JSON body fail when calling other services without a body (e.g. `POST /visualizer/forms` always replied 500). The `content-type` and `content-encoding` headers of the incoming request are no longer proxied to the called services
+
 ## [2.1.2] 2026-11-03
 
 ### Security

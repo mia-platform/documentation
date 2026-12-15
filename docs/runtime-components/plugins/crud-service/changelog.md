@@ -11,6 +11,41 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## 7.4.0 - 2026-11-17
+
+### Changed
+
+- updated NodeJS to v26, `.nvmrc`, devcontainer and `engines` field now require Node.js `>=24`
+- unit tests now runs with `node:test`, replacing `tap`
+
+### Dependencies
+
+- updated libraries to run GitHub workflows for code quality, tests, release
+
+## 7.3.0 - 2026-11-17
+
+### Changed
+
+- updated NodeJS to v24: Docker images, `.nvmrc`, devcontainer and `engines` field now require Node.js `>=24`
+- updated the suggested MongoDB version in the README to `mongo:8.2`
+
+### Dependencies
+
+- updated `@mia-platform/lc39` to `v9.1.3`
+- updated `fastify` to `v5.12.7`, `@fastify/env` to `v7.0.1`, `@fastify/mongodb` to `v9.0.2`, `@fastify/multipart` to `v10.1.5` and `fastify-plugin` to `v6.0.1`
+- updated `curlimages/curl` to `8.23.0` in Docker image
+- updated `tap` to `v21.8.0`
+- updated `@fastify/busboy` to `v3.2.3`
+- updated `proxy-addr` to `v2.0.8`
+- updated `js-yaml` to `v4.1.1`
+- updated `actions/setup-node` to `v6.0.0`, `github/codeql-action` to `v4.31.2` and `sigstore/cosign-installer` to `v4.0.0` in GitHub workflows
+- updated `csv-parse` to `v7.0.3`
+- updated `@faker-js/faker` to `v10.6.0`
+- updated `csv-stringify` to `v6.9.0`, `jsonpath-plus` to `v10.4.0`, `p-limit` to `v7.3.3`, `pino` to `v9.14.0` and `xlsx-write-stream` to `v1.0.4`
+- updated `fast-json-stringify` peer dependency to `v6.4.0` and `mongodb` peer dependency to `v6.21.0`
+- updated dev dependencies `@eslint/js` to `v9.39.5`, `commander` to `v14.0.3`, `eslint` to `v9.39.5`, `eslint-plugin-n` to `v17.24.0` and `globals` to `v16.5.0`
+- updated transitive dependencies within their existing semver ranges, including the OpenTelemetry packages pulled in by `@mia-platform/lc39`
+
 ## 7.2.7 - 2026-11-16
 
 ### Fixed
@@ -175,6 +210,19 @@ This issue has been resolved and the service can now properly start, creating th
 - updated NodeJS version in Dockerfile to v20.11.0
 - updated `@fastify/mongodb` to v8.0.0
 - updated `@fastify/multipart` to v8.0.0
+
+## 6.10.6 - 2026-11-20
+
+### Fixed
+
+- use the MongoDB crypt_shared library set in `CRYPT_SHARED_LIB_PATH` and create views without auto-encryption, to allow service start with CSFLE enabled
+
+## 6.10.5 - 2026-11-20
+
+### Fixed
+
+- upgrade NodeJS version in Docker image to v22.23.4 to fix CVE-2026-111497
+- upgrade `prebuild-install` to v7.1.3 to fix `mongodb-client-encryption` installation on Node.js with N-API v10
 
 ## 6.10.4 - 2024-12-13
 

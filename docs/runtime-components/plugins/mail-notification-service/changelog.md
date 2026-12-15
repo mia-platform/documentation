@@ -11,6 +11,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 3.5.2 - 20-11-2026
+
+### Fixed
+
+- Pinned Node.js in `Dockerfile` to `24.22.1` to fix CVE-2026-111497
+
+## 3.5.1 - 17-03-2026
+
+- updated node to 24
+- update rimraf to 6
+- update nodemailer to 8
+- update @fastify/env to 5
+- update @fastify/multipart to 9
+- update @mia-platform/lc39 to 9
+
 ## 3.5.0 - 16-01-2025
 
 - updated node to 22
