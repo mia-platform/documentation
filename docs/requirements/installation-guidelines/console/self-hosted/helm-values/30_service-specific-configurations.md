@@ -204,3 +204,26 @@ mia-console:
 For all the Console services you want to replicate, set the `<SERVICE_NAME>` with the correct value, adjust the `minReplicas`, `maxReplicas` and the `targetCPUUtilizationPercentage` (which is the percentage of CPU used compared to the requested CPU set) values with the desired ones.
 
 In the configuration shown in the example, the `<SERVICE_NAME>` will have at least 2 running pods and it will be automatically replicated up to 4 times when the service CPU usage exceeds the request value set.
+
+## Centralized User Management (Preview)
+
+The `centralizedUserManagement` block enables [Centralized User Management](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md), which moves the Console users, groups, service accounts and roles to Platform Administration. It is a Preview feature and is **disabled by default**: with `enabled: false` the Console keeps its own user management, and none of the keys below are read.
+
+When enabled, the chart deploys the `access-control` and `console-bff` services, stops deploying the previous Console authorization services and their sidecars, and hides the User Management sections of the Console CMS.
+
+| Key | Default | Description |
+|---|---|---|
+| `centralizedUserManagement.enabled` | `false` | Enables Centralized User Management. |
+| `centralizedUserManagement.authzUrl` | `""` | RBAC Management gRPC endpoint (port `50051` of the `rbac-management` service of the Services chart), used by `access-control`. |
+| `centralizedUserManagement.rbacAuthzServiceUrl` | `""` | Optional gRPC endpoint for `access-control`. Defaults to `authzUrl`. |
+| `centralizedUserManagement.consoleBff.config.authzBaseUrl` | `""` | RBAC Management REST base URL (port `80` of the `rbac-management` service). Required, unless `authzUrl` serves the REST API too. |
+| `centralizedUserManagement.consoleBff.config.serviceAccount.clientId` | `console-iam` | Keycloak client `console-bff` authenticates with. |
+| `centralizedUserManagement.consoleBff.config.serviceAccount.tokenAuthMethod` | `private_key_jwt` | One of `private_key_jwt`, `client_secret_post`, `client_secret_basic`. |
+| `centralizedUserManagement.accessControl.config.externalContext.authorization.clientId` | `console-access-control` | Keycloak client `access-control` authenticates with. |
+| `centralizedUserManagement.secrets.accessControlKeys.privateKey` | `""` | Private key of the `access-control` client (`clientSecret` with the `client_secret_*` methods). |
+| `centralizedUserManagement.secrets.consoleBffKeys.privateKey` | `""` | Private key of the `console-bff` client, required with `private_key_jwt` (`clientSecret` with the `client_secret_*` methods). Set `secrets.consoleBffKeys.enabled: false` to provide the `console-bff-keys` Secret yourself. |
+| `centralizedUserManagement.apiGateway.auditLog.enabled` | `true` | Ships the requests authorized with audit metadata from the API gateway to RBAC Management, for the audit trails. |
+| `authtoolBff.keys.exchange.privateKey` | `""` | Private key of the `console-token-exchange` client. When empty, `authtoolBff.keys.privateKey` is used. |
+| `authtoolBff.config.clients.exchange.clientId` | `console-token-exchange` | Keycloak client used for the token exchange towards RBAC Management (alias `authz-api`). |
+
+The `access-control` and `console-bff` services also accept the usual `image`, `resources`, `env` and `autoscaling` keys, under `centralizedUserManagement.accessControl` and `centralizedUserManagement.consoleBff`.
