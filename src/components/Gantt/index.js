@@ -4,7 +4,7 @@ import styles from './styles.module.css';
 // Phases a version goes through, in order, with the label shown in the chart and in the legend.
 const PHASES = {
     preview: 'Preview',
-    active: 'Active Maintenance',
+    active: 'Active',
     maintenance: 'Maintenance',
 };
 
@@ -127,7 +127,7 @@ const renderTable = (config, currentDate) => (
                 <th>{`Current phase`}</th>
                 <th>{`Preview release`}</th>
                 <th>{`GA`}</th>
-                <th>{`End of Active Maintenance`}</th>
+                <th>{`End of Active`}</th>
                 <th>{`End of Maintenance`}</th>
             </tr>
             </thead>

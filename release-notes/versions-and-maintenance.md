@@ -27,26 +27,26 @@ After GA, a release receives patch versions (for example v16.0.1, v16.0.2, ...) 
 
 ## Maintenance phases
 
-### Active Maintenance
+### Active
 
-The **latest GA release**, Major or Fall, is in **Active Maintenance**.
+The **latest GA release**, Major or Fall, is in the **Active** phase.
 
 During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include bug fixes, improvements and small features with a limited impact.
 
-Active Maintenance moves from one release to the next:
+The Active phase moves from one release to the next:
 
-- when the Fall release reaches GA, the Major of the same year leaves Active Maintenance (for example, v16.0 stops receiving patches when v16.5 reaches GA);
-- when the next Major reaches GA, the Fall release leaves Active Maintenance (for example, v16.5 stops receiving patches when v17.0 reaches GA).
+- when the Fall release reaches GA, the Major of the same year leaves the Active phase (for example, v16.0 moves to Maintenance when v16.5 reaches GA);
+- when the next Major reaches GA, the Fall release leaves the Active phase (for example, v16.5 moves to Maintenance when v17.0 reaches GA).
 
-When a release leaves Active Maintenance, it enters Maintenance.
+When a release leaves the Active phase, it enters Maintenance.
 
 :::tip
-Always keep your installation on the latest patch of a release in Active Maintenance.
+Always keep your installation on the latest patch of the release in the Active phase.
 :::
 
 ### Maintenance
 
-A release enters **Maintenance** when it leaves Active Maintenance. The following versions are in Maintenance:
+A release enters **Maintenance** when it leaves the Active phase. The following versions are in Maintenance:
 
 - the **Major of the current year**, once the Fall release reaches GA, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
 - the **two previous Major versions**, each on the latest patch of its latest release (for example, when v16 is the current Major, v15 and v14).
@@ -57,7 +57,7 @@ When a new Major reaches GA, the oldest Major in Maintenance leaves it and no lo
 
 ### Example
 
-| Moment | Active Maintenance | Maintenance | Out of maintenance |
+| Moment | Active | Maintenance | Out of maintenance |
 | --- | --- | --- | --- |
 | GA of v16.0 | v16.0 | v15, v14 | v13 and older |
 | GA of v16.5 | v16.5 | v16.0, v15, v14 | v13 and older |
@@ -83,6 +83,6 @@ Dates may change. More precise dates will be reported in this page as each trans
 
 Previously, Mia-Platform published a stable version every quarter, each with a Maintenance Time Window of about three months.
 
-The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active Maintenance** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the two previous Major versions.
+The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the two previous Major versions.
 
-If you are currently on a stable version, upgrade to the latest patch of the release in Active Maintenance.
+If you are currently on a stable version, upgrade to the latest patch of the release in the Active phase.
