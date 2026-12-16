@@ -1,0 +1,83 @@
+---
+id: versions-and-maintenance
+title: Mia-Platform versions and maintenance
+sidebar_label: Versions and maintenance
+---
+
+Mia-Platform releases two main versions every year:
+
+- the **Major** release (for example v16.0), announced in May and generally available in June;
+- the **Fall** release (for example v16.5), announced in October and generally available in November.
+
+Every release reaches General Availability on PaaS and On-Premises at the same time.
+
+## Release lifecycle
+
+Each Major and Fall release goes through the following stages:
+
+| Stage | What it means |
+| --- | --- |
+| **Preview** | The release is published with its official documentation, marked with a *Preview* badge. Use it to explore new features, not in production. |
+| **GA (General Availability)** | The release is promoted to production and becomes the default version of the documentation. It is the version we recommend for production installations and upgrades. |
+
+After GA, a release receives patch versions (for example v16.0.1, v16.0.2, ...) for as long as it is in maintenance, as described below.
+
+## Maintenance phases
+
+### Active Maintenance
+
+The **latest GA release**, Major or Fall, is in **Active Maintenance**.
+
+During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include [TBD: bug fixes only, or bug fixes and improvements?].
+
+Active Maintenance moves from one release to the next:
+
+- when the Fall release reaches GA, the Major of the same year leaves Active Maintenance (for example, v16.0 stops receiving patches when v16.5 reaches GA);
+- when the next Major reaches GA, the Fall release leaves Active Maintenance (for example, v16.5 stops receiving patches when v17.0 reaches GA).
+
+When a release leaves Active Maintenance, it enters Maintenance.
+
+:::tip
+Always keep your installation on the latest patch of a release in Active Maintenance.
+:::
+
+### Maintenance
+
+The following versions are in **Maintenance**:
+
+- the **Major of the current year**, once the Fall release reaches GA, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
+- the **two previous Major versions**, taking the **latest minor release** of each as reference (for example, when v16 is the current Major, the latest minor of v15 and the latest minor of v14).
+
+During this phase these versions receive [TBD: which fixes? e.g. critical bug fixes and security fixes only].
+
+When a new Major reaches GA, the oldest Major leaves Maintenance and no longer receives updates.
+
+### Example
+
+| Moment | Active Maintenance | Maintenance | Out of maintenance |
+| --- | --- | --- | --- |
+| GA of v16.0 | v16.0 | latest minor of v15, latest minor of v14 | v13 and older |
+| GA of v16.5 | v16.5 | v16.0, latest minor of v15, latest minor of v14 | v13 and older |
+| GA of v17.0 | v17.0 | v16.5, latest minor of v15 | v16.0, v14 and older |
+
+## Supported versions
+
+[TBD: versions, GA dates and end of maintenance dates to confirm]
+
+| Version | Type | GA date | Phase | End of maintenance |
+| --- | --- | --- | --- | --- |
+| [TBD] | [TBD: Major or Fall] | [TBD] | Active Maintenance | GA of the next release |
+| [TBD] latest minor | Major line | [TBD] | Maintenance | [TBD] |
+| [TBD] latest minor | Major line | [TBD] | Maintenance | [TBD] |
+
+:::info
+Dates may change. More precise dates will be reported in this table as each transition approaches.
+:::
+
+## What changed from stable versions
+
+Previously, Mia-Platform published a stable version every quarter, each with a Maintenance Time Window of about three months.
+
+The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active Maintenance** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the latest minor of the two previous Majors.
+
+[TBD: guidance for customers currently on a stable version, e.g. which version to move to]
