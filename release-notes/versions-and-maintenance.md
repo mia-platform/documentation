@@ -46,26 +46,24 @@ Always keep your installation on the latest patch of a release in Active Mainten
 
 ### Maintenance
 
-The following versions are in **Maintenance**:
+A release enters **Maintenance** when it leaves Active Maintenance, and stays there:
 
-- the **Major of the current year**, once the Fall release reaches GA, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
-- the **two previous Major versions**, taking the **latest minor release** of each as reference (for example, when v16 is the current Major, the latest minor of v15 and the latest minor of v14).
+- for a **Major** release, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
+- for a **Fall** release, until the second Major after it reaches GA (for example, v16.5 from the GA of v17.0 to the GA of v18.0).
 
 During this phase these versions receive **security patches** only, as stated in the [Version policy](/release-notes/info/version_policy).
-
-When a new Major reaches GA, the oldest Major leaves Maintenance and no longer receives updates.
 
 ### Example
 
 | Moment | Active Maintenance | Maintenance | Out of maintenance |
 | --- | --- | --- | --- |
-| GA of v16.0 | v16.0 | latest minor of v15, latest minor of v14 | v13 and older |
-| GA of v16.5 | v16.5 | v16.0, latest minor of v15, latest minor of v14 | v13 and older |
-| GA of v17.0 | v17.0 | v16.5, latest minor of v15 | v16.0, v14 and older |
+| GA of v16.0 | v16.0 | v15.2 | v15.0 and older |
+| GA of v16.5 | v16.5 | v16.0, v15.2 | v15.0 and older |
+| GA of v17.0 | v17.0 | v16.5 | v16.0, v15.2 and older |
 
 ## Supported versions
 
-The chart shows the phases of the currently supported versions over time. Bars that fade out on the right have an end date that is not defined yet: it depends on the GA date of a future release.
+The chart shows the phases of the currently supported and planned versions over time.
 
 <GanttChart config={VersionsMaintenance} />
 
@@ -81,6 +79,6 @@ Dates may change. More precise dates will be reported in this page as each trans
 
 Previously, Mia-Platform published a stable version every quarter, each with a Maintenance Time Window of about three months.
 
-The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active Maintenance** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the latest minor of the two previous Majors.
+The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active Maintenance** for the latest GA release, **Maintenance** for the previous Major and Fall releases, as described above.
 
 If you are currently on a stable version, upgrade to the latest patch of the release in Active Maintenance.

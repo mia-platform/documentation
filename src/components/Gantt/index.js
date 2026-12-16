@@ -71,7 +71,9 @@ const renderTaskName = (name = '') => {
     ));
 };
 
-const renderLegend = () => (
+const hasOpenEnd = (config) => config.tasks.some((t) => (t.phases || []).some((p) => !p.end));
+
+const renderLegend = (showOpenEnd) => (
     <div aria-label="Maintenance phases legend" className={styles.legend}>
         {Object.entries(PHASES).map(([key, label]) => (
             <span className={styles.legendItem} key={key}>
@@ -83,10 +85,12 @@ const renderLegend = () => (
             <span className={`${styles.legendSwatch} ${styles.passedLegend}`} />
             {`Passed`}
         </span>
-        <span className={styles.legendItem}>
-            <span className={`${styles.legendSwatch} ${styles.openEndLegend}`} />
-            {`End date to be defined`}
-        </span>
+        {showOpenEnd ? (
+            <span className={styles.legendItem}>
+                <span className={`${styles.legendSwatch} ${styles.openEndLegend}`} />
+                {`End date to be defined`}
+            </span>
+        ) : null}
     </div>
 );
 
@@ -123,7 +127,7 @@ const renderTable = (config, currentDate) => (
             })}
             </tbody>
         </table>
-        {renderLegend()}
+        {renderLegend(hasOpenEnd(config))}
     </div>
 );
 
@@ -206,7 +210,7 @@ const renderChart = (config, currentDate) => {
                 ))}
                 </tbody>
             </table>
-            {renderLegend()}
+            {renderLegend(hasOpenEnd(config))}
             {showToday ? <div className={styles.todayNote}>{`The dashed line marks today.`}</div> : null}
         </div>
     );
