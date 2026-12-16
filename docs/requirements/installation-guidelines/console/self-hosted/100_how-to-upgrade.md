@@ -37,6 +37,16 @@ The Chart version follows [semver](https://semver.org/) policy so any breaking c
 
 ## Console v15 - version upgrades
 
+### From 15.2.0-4 to 15.2.3-beta.0 (Mia-Platform v15.2.2 to v15.2.3)
+
+No manual action required: install the new chart version.
+
+Also note:
+
+- The chart adds the `centralizedUserManagement` block, which belongs to **Centralized User Management**, a feature that will move the users, groups, service accounts and roles of the Console to Platform Administration. The block is disabled by default (`centralizedUserManagement.enabled: false`): with the default value the chart deploys no new service and none of the keys of the block are read, so nothing changes for your installation. Keep it disabled: the feature will be documented soon, enabled first on the Preview of the Mia-Platform PaaS, and made available to on-premises installations later.
+- The `api-gateway` serves the Console and the CMS from a single listener (ports `8080` and `8081`) and selects the CMS virtual host by the hostname of `configurations.cmsUrl`. Its Envoy configuration is now rendered from dedicated templates, and the config-shepherd init container has been removed. No values key has been removed.
+- The `api-gateway` now overwrites the request headers it sets, such as `miauserid` and `client-type`, instead of appending them to the ones received.
+
 ### From 15.1.0-4 to 15.2.0-4 (Mia-Platform v15.1.1 to v15.2.0)
 
 No manual action required: install the new chart version.

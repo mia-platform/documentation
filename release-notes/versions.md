@@ -9,6 +9,12 @@ import Changelog from '@site/src/components/Changelog';
 
 <Changelog>
 
+## [v15.2.3](/release-notes/v15.2.3.mdx)
+
+*Dec 16th, 2026*
+
+[Read the release notes](/release-notes/v15.2.3.mdx)
+
 ## [v15.2.2](/release-notes/v15.2.2.mdx)
 
 *Dec 4th, 2026*
