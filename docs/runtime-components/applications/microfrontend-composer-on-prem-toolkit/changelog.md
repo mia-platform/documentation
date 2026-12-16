@@ -11,6 +11,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.html).
 
+## [1.3.14] - 2026-11-20
+
+### Fixed
+
+- Updated `middleware` to version `3.4.2` (Node.js 22.23.4) to fix CVE-2026-111497
+
+## [1.3.13] - 2026-03-03
+
+- Updated `back-kit` to version `1.5.27`
+
+## [1.3.12] - 2026-01-28
+
+- Updated `back-kit` to version `1.5.26`
+
+## [1.3.11] - 2026-01-20
+
+- Updated `back-kit` to version `1.5.25`
+
+## [1.3.10] - 2026-01-20
+
+- Updated `back-kit` to version `1.5.24`
+
+## [1.3.9] - 2025-10-27
+
+- Updated `back-kit` to version `1.5.22`
+
+## [1.3.8] - 2025-10-10
+
+- Updated `back-kit` to version `1.5.21`
+
 ## [1.3.7] - 2025-07-18
 
 - Updated `back-kit` to version `1.5.20`
