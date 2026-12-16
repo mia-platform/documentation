@@ -13,6 +13,10 @@ import Changelog from '@site/src/components/Changelog';
 
 *Dec 16th, 2026*
 
+Mia-Platform v15.2.3 brings small bug fixes and improvements across the components of the Mia-Platform Suite.
+
+In particular, many **Runtime Components** have new versions that fix security vulnerabilities (CVEs): check the changelog of each component to learn more.
+
 [Read the release notes](/release-notes/v15.2.3.mdx)
 
 ## [v15.2.2](/release-notes/v15.2.2.mdx)
