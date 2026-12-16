@@ -31,7 +31,7 @@ After GA, a release receives patch versions (for example v16.0.1, v16.0.2, ...) 
 
 The **latest GA release**, Major or Fall, is in **Active Maintenance**.
 
-During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include [TBD: bug fixes only, or bug fixes and improvements?].
+During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include bug fixes, improvements and small features with a limited impact.
 
 Active Maintenance moves from one release to the next:
 
@@ -83,4 +83,4 @@ Previously, Mia-Platform published a stable version every quarter, each with a M
 
 The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active Maintenance** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the latest minor of the two previous Majors.
 
-[TBD: guidance for customers currently on a stable version, e.g. which version to move to]
+If you are currently on a stable version, upgrade to the latest patch of the release in Active Maintenance.

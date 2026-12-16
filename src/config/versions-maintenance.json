@@ -53,6 +53,33 @@
         "Feb",
         "Mar"
       ]
+    },
+    {
+      "year": 2028,
+      "quarter": "Q2",
+      "months": [
+        "Apr",
+        "May",
+        "Jun"
+      ]
+    },
+    {
+      "year": 2028,
+      "quarter": "Q3",
+      "months": [
+        "Jul",
+        "Aug",
+        "Sep"
+      ]
+    },
+    {
+      "year": 2028,
+      "quarter": "Q4",
+      "months": [
+        "Oct",
+        "Nov",
+        "Dec"
+      ]
     }
   ],
   "tasks": [
@@ -121,7 +148,7 @@
         {
           "phase": "maintenance",
           "start": "2027-11-18",
-          "end": null
+          "end": "2028-06-15"
         }
       ]
     },
@@ -139,6 +166,42 @@
         {
           "phase": "active",
           "start": "2027-11-18",
+          "end": "2028-06-15"
+        },
+        {
+          "phase": "maintenance",
+          "start": "2028-06-15",
+          "end": null
+        }
+      ]
+    },
+    {
+      "name": "v17.0.x",
+      "type": "Major",
+      "preview": null,
+      "ga": "2028-06-15",
+      "phases": [
+        {
+          "phase": "active",
+          "start": "2028-06-15",
+          "end": "2028-11-16"
+        },
+        {
+          "phase": "maintenance",
+          "start": "2028-11-16",
+          "end": null
+        }
+      ]
+    },
+    {
+      "name": "v17.5.x",
+      "type": "Fall",
+      "preview": null,
+      "ga": "2028-11-16",
+      "phases": [
+        {
+          "phase": "active",
+          "start": "2028-11-16",
           "end": null
         }
       ]
