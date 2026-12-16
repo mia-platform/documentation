@@ -140,8 +140,8 @@ const renderTable = (config, currentDate) => (
                         <td>{renderTaskName(task.name)}</td>
                         <td>{task.type || ''}</td>
                         <td>{PHASES[current] || (current === 'passed' ? 'Out of maintenance' : 'Planned')}</td>
-                        <td>{formatDate(task.preview)}</td>
-                        <td>{formatDate(task.ga)}</td>
+                        <td>{'preview' in task ? formatDate(task.preview) : 'N/A'}</td>
+                        <td>{'ga' in task ? formatDate(task.ga) : 'N/A'}</td>
                         <td>{getPhase(task, 'active') ? formatDate(getPhase(task, 'active').end) : 'N/A'}</td>
                         <td>{lastPhase?.phase === 'maintenance' ? formatDate(lastPhase.end) : 'TBD'}</td>
                     </tr>

@@ -84,6 +84,17 @@
   ],
   "tasks": [
     {
+      "name": "v14.5.x",
+      "type": "Latest release of v14",
+      "phases": [
+        {
+          "phase": "maintenance",
+          "start": "2026-07-23",
+          "end": "2028-06"
+        }
+      ]
+    },
+    {
       "name": "v15.0.x",
       "type": "Major",
       "preview": "2026-05-26",
