@@ -178,9 +178,14 @@
     {
       "name": "v17.0.x",
       "type": "Major",
-      "preview": null,
+      "preview": "2028-05-18",
       "ga": "2028-06-15",
       "phases": [
+        {
+          "phase": "preview",
+          "start": "2028-05-18",
+          "end": "2028-06-15"
+        },
         {
           "phase": "active",
           "start": "2028-06-15",
@@ -196,9 +201,14 @@
     {
       "name": "v17.5.x",
       "type": "Fall",
-      "preview": null,
+      "preview": "2028-10-12",
       "ga": "2028-11-16",
       "phases": [
+        {
+          "phase": "preview",
+          "start": "2028-10-12",
+          "end": "2028-11-16"
+        },
         {
           "phase": "active",
           "start": "2028-11-16",
