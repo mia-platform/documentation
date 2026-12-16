@@ -1,0 +1,52 @@
+{
+  "timeline": [
+    {"year": 2026, "quarter": "Q4", "months": ["Oct", "Nov", "Dec"]},
+    {"year": 2027, "quarter": "Q1", "months": ["Jan", "Feb", "Mar"]},
+    {"year": 2027, "quarter": "Q2", "months": ["Apr", "May", "Jun"]},
+    {"year": 2027, "quarter": "Q3", "months": ["Jul", "Aug", "Sep"]},
+    {"year": 2027, "quarter": "Q4", "months": ["Oct", "Nov", "Dec"]}
+  ],
+  "tasks": [
+    {
+      "name": "v14.5.x",
+      "type": "Latest minor of v14",
+      "preview": "2026-02-19",
+      "ga": "2026-04-16",
+      "phases": [
+        {"phase": "maintenance", "start": "2026-07-23", "end": null}
+      ]
+    },
+    {
+      "name": "v15.0.x",
+      "type": "Major",
+      "preview": "2026-05-26",
+      "ga": "2026-07-23",
+      "phases": [
+        {"phase": "preview", "start": "2026-05-26", "end": "2026-07-23"},
+        {"phase": "active", "start": "2026-07-23", "end": "2026-11-19"},
+        {"phase": "maintenance", "start": "2026-11-19", "end": "2027-07-15"}
+      ]
+    },
+    {
+      "name": "v15.2.x",
+      "type": "Fall",
+      "preview": "2026-10-15",
+      "ga": "2026-11-19",
+      "phases": [
+        {"phase": "preview", "start": "2026-10-15", "end": "2026-11-19"},
+        {"phase": "active", "start": "2026-11-19", "end": "2027-07-15"},
+        {"phase": "maintenance", "start": "2027-07-15", "end": null}
+      ]
+    },
+    {
+      "name": "v16.0.x",
+      "type": "Major",
+      "preview": "2027-05-25",
+      "ga": "2027-07-15",
+      "phases": [
+        {"phase": "preview", "start": "2027-05-25", "end": "2027-07-15"},
+        {"phase": "active", "start": "2027-07-15", "end": null}
+      ]
+    }
+  ]
+}

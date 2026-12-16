@@ -4,6 +4,9 @@ title: Mia-Platform versions and maintenance
 sidebar_label: Versions and maintenance
 ---
 
+import GanttChart from "@site/src/components/Gantt/";
+import VersionsMaintenance from "@site/src/config/versions-maintenance.json";
+
 Mia-Platform releases two main versions every year:
 
 - the **Major** release (for example v16.0), announced in May and generally available in June;
@@ -48,7 +51,7 @@ The following versions are in **Maintenance**:
 - the **Major of the current year**, once the Fall release reaches GA, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
 - the **two previous Major versions**, taking the **latest minor release** of each as reference (for example, when v16 is the current Major, the latest minor of v15 and the latest minor of v14).
 
-During this phase these versions receive [TBD: which fixes? e.g. critical bug fixes and security fixes only].
+During this phase these versions receive **security patches** only, as stated in the [Version policy](/release-notes/info/version_policy).
 
 When a new Major reaches GA, the oldest Major leaves Maintenance and no longer receives updates.
 
@@ -62,16 +65,16 @@ When a new Major reaches GA, the oldest Major leaves Maintenance and no longer r
 
 ## Supported versions
 
-[TBD: versions, GA dates and end of maintenance dates to confirm]
+The chart shows the phases of the currently supported versions over time. Bars that fade out on the right have an end date that is not defined yet: it depends on the GA date of a future release.
 
-| Version | Type | GA date | Phase | End of maintenance |
-| --- | --- | --- | --- | --- |
-| [TBD] | [TBD: Major or Fall] | [TBD] | Active Maintenance | GA of the next release |
-| [TBD] latest minor | Major line | [TBD] | Maintenance | [TBD] |
-| [TBD] latest minor | Major line | [TBD] | Maintenance | [TBD] |
+<GanttChart config={VersionsMaintenance} />
+
+The table reports the same versions with their dates.
+
+<GanttChart config={VersionsMaintenance} renderAs="table" />
 
 :::info
-Dates may change. More precise dates will be reported in this table as each transition approaches.
+Dates may change. More precise dates will be reported in this page as each transition approaches.
 :::
 
 ## What changed from stable versions
