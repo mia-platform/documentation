@@ -9,9 +9,11 @@ const PHASES = {
 };
 
 // --- Helper Functions ---
+const isPlannedDate = (dateString) => /^\d{4}-\d{2}$/.test(dateString || '');
+
 const parseISODate = (dateString) => {
     if (!dateString) return null;
-    const date = new Date(dateString + 'T00:00:00');
+    const date = new Date((isPlannedDate(dateString) ? `${dateString}-15` : dateString) + 'T00:00:00');
     return isNaN(date.getTime()) ? null : date;
 };
 
@@ -31,13 +33,16 @@ const getOrdinalSuffix = (d) => {
 };
 
 /**
- * Formats a 'YYYY-MM-DD' string into 'Month Dayth, Year'.
+ * Formats a 'YYYY-MM-DD' string into 'Month Dayth, Year', and a 'YYYY-MM' string into 'Month Year (to be planned)'.
  * @param {string} dateString The date string to format.
  * @returns {string} The formatted date, or TBD when missing.
  */
 const formatDate = (dateString) => {
     const date = parseISODate(dateString);
     if (!date) return 'TBD';
+    if (isPlannedDate(dateString)) {
+        return `${date.toLocaleString('en-US', {month: 'long'})} ${date.getFullYear()} (to be planned)`;
+    }
     const day = date.getDate();
     const month = date.toLocaleString('en-US', {month: 'long'});
     return `${month} ${day}${getOrdinalSuffix(day)}, ${date.getFullYear()}`;
@@ -71,7 +76,24 @@ const renderTaskName = (name = '') => {
     ));
 };
 
-const hasOpenEnd = (config) => config.tasks.some((t) => (t.phases || []).some((p) => !p.end));
+const MONTH_INDEX = {Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11};
+
+// First day after the last month of the timeline.
+const getTimelineEnd = (config) => {
+    const last = config.timeline[config.timeline.length - 1];
+    return new Date(last.year, MONTH_INDEX[last.months[last.months.length - 1]] + 1, 1);
+};
+
+const goesBeyondChart = (phase, timelineEnd) => {
+    const end = parseISODate(phase.end);
+    return !end || end >= timelineEnd;
+};
+
+const hasOpenEnd = (config) => {
+    if (!config.timeline) return false;
+    const timelineEnd = getTimelineEnd(config);
+    return config.tasks.some((t) => (t.phases || []).some((p) => goesBeyondChart(p, timelineEnd)));
+};
 
 const renderLegend = (showOpenEnd) => (
     <div aria-label="Maintenance phases legend" className={styles.legend}>
@@ -88,7 +110,7 @@ const renderLegend = (showOpenEnd) => (
         {showOpenEnd ? (
             <span className={styles.legendItem}>
                 <span className={`${styles.legendSwatch} ${styles.openEndLegend}`} />
-                {`End date to be defined`}
+                {`Continues beyond the chart`}
             </span>
         ) : null}
     </div>
@@ -127,12 +149,11 @@ const renderTable = (config, currentDate) => (
             })}
             </tbody>
         </table>
-        {renderLegend(hasOpenEnd(config))}
+        {renderLegend(false)}
     </div>
 );
 
 // --- Chart ---
-const MONTH_INDEX = {Jan: 0, Feb: 1, Mar: 2, Apr: 3, May: 4, Jun: 5, Jul: 6, Aug: 7, Sep: 8, Oct: 9, Nov: 10, Dec: 11};
 
 /**
  * Position of a date on the timeline, in months from its start (fractional: a month column has the same
@@ -155,6 +176,7 @@ const renderChart = (config, currentDate) => {
     const total = months.length;
     const todayPosition = toTimelinePosition(currentDate, months);
     const showToday = todayPosition > 0 && todayPosition < total;
+    const timelineEnd = getTimelineEnd(config);
 
     return (
         <div className={styles.ganttContainer}>
@@ -191,7 +213,7 @@ const renderChart = (config, currentDate) => {
                                     if (!startDate || end <= start) return null;
                                     const passed = endDate && endDate < currentDate;
                                     const classes = [styles.bar, styles[passed ? 'passed' : p.phase]];
-                                    if (!endDate) classes.push(styles.openEnd);
+                                    if (goesBeyondChart(p, timelineEnd)) classes.push(styles.openEnd);
                                     const title = `${task.name.replace(/\n/g, ' ')}: ${PHASES[p.phase]}, ${formatDate(p.start)} - ${formatDate(p.end)}`;
                                     return (
                                         <div
