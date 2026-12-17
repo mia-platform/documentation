@@ -5546,5 +5546,9 @@
   "/docs/products/context-catalog/(.*)": {
     "destination": "/docs/products/catalog/$1",
     "addedOn": "2026-07-08"
+  },
+  "/release-notes/stable-versions": {
+    "destination": "/release-notes/versions-and-maintenance",
+    "addedOn": "2026-12-16"
   }
 }

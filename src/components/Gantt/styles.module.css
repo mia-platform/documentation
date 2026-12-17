@@ -11,6 +11,9 @@
     --gantt-future-bg: #ffffff;
     --gantt-future-text: #595959;
     --gantt-future-border: #e8e8e8;
+    --gantt-maintenance-bg: #fff7e6;
+    --gantt-maintenance-text: #ad4e00;
+    --gantt-maintenance-border: #ffd591;
     overflow-x: auto;
     padding: 1rem 0;
     border: 1px solid var(--ifm-color-emphasis-200);
@@ -31,6 +34,9 @@ html[data-theme='dark'] .ganttContainer {
     --gantt-future-bg: #24344f;
     --gantt-future-text: #dbe9ff;
     --gantt-future-border: #35496f;
+    --gantt-maintenance-bg: #fff7e6;
+    --gantt-maintenance-text: #ad4e00;
+    --gantt-maintenance-border: #ffd591;
 }
 
 .ganttTable {
@@ -67,6 +73,7 @@ html[data-theme='dark'] .ganttContainer {
     color: var(--gantt-passed-text);
 }
 
+.activeRow td,
 .currentRow td {
     background-color: var(--gantt-current-bg);
     color: var(--gantt-current-text);
@@ -75,6 +82,11 @@ html[data-theme='dark'] .ganttContainer {
 .previewRow td {
     background-color: var(--gantt-preview-bg);
     color: var(--gantt-preview-text);
+}
+
+.maintenanceRow td {
+    background-color: var(--gantt-maintenance-bg);
+    color: var(--gantt-maintenance-text);
 }
 
 .futureRow td {
@@ -99,10 +111,12 @@ html[data-theme='dark'] .ganttContainer {
     background-color: transparent;
 }
 
-.taskLabel {
-    width: 100px;
+.versionHeader,
+.ganttTable .taskLabel {
+    width: 90px;
     font-weight: bold;
     text-align: left;
+    white-space: normal;
 }
 
 .quarterHeader {
@@ -122,13 +136,29 @@ html[data-theme='dark'] .ganttContainer {
 }
 
 .barContainer {
-    display: grid;
-    grid-template-columns: repeat(var(--total-months), 1fr);
-    padding: 8px 0;
-    height: 100%;
+    position: relative;
+    height: 46px;
+}
+
+.today {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-left: 2px dashed var(--ifm-color-emphasis-600);
+    z-index: 1;
+}
+
+.todayNote {
+    padding: 0 0.5rem;
+    font-size: 0.8rem;
+    color: var(--ifm-color-emphasis-600);
 }
 
 .bar {
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    box-sizing: border-box;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -139,9 +169,24 @@ html[data-theme='dark'] .ganttContainer {
     font-weight: bold;
     font-size: 0.8rem;
     overflow: hidden;
-    white-space: pre-line;
+    white-space: nowrap;
+    text-overflow: ellipsis;
     text-align: center;
-    margin: 0 2px;
+}
+
+.barLabel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.openEnd {
+    border-right-style: dashed;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    -webkit-mask-image: linear-gradient(to right, #000 70%, rgba(0, 0, 0, 0.35));
+    mask-image: linear-gradient(to right, #000 70%, rgba(0, 0, 0, 0.35));
 }
 
 .passed {
@@ -150,6 +195,7 @@ html[data-theme='dark'] .ganttContainer {
     border-color: var(--gantt-passed-border);
 }
 
+.active,
 .current {
     background-color: var(--gantt-current-bg);
     color: var(--gantt-current-text);
@@ -160,6 +206,12 @@ html[data-theme='dark'] .ganttContainer {
     background-color: var(--gantt-preview-bg);
     color: var(--gantt-preview-text);
     border-color: var(--gantt-preview-border);
+}
+
+.maintenance {
+    background-color: var(--gantt-maintenance-bg);
+    color: var(--gantt-maintenance-text);
+    border-color: var(--gantt-maintenance-border);
 }
 
 .future {
@@ -200,6 +252,7 @@ html[data-theme='dark'] .ganttContainer {
     border-color: var(--gantt-preview-border);
 }
 
+.activeLegend,
 .currentLegend {
     background-color: var(--gantt-current-bg);
     border-color: var(--gantt-current-border);
@@ -208,4 +261,14 @@ html[data-theme='dark'] .ganttContainer {
 .futureLegend {
     background-color: var(--gantt-future-bg);
     border-color: var(--gantt-future-border);
+}
+
+.maintenanceLegend {
+    background-color: var(--gantt-maintenance-bg);
+    border-color: var(--gantt-maintenance-border);
+}
+
+.openEndLegend {
+    background: linear-gradient(to right, var(--ifm-color-emphasis-500), transparent);
+    border: 1px dashed var(--ifm-color-emphasis-500);
 }

@@ -20,7 +20,7 @@ export default {
       ]
     },
     {
-      "id": "stable-versions",
+      "id": "versions-and-maintenance",
       "type": "doc"
     },
     {

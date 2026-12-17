@@ -7,7 +7,7 @@ sidebar_label: Support Policy
 This page holds useful links for customers regarding the different policies available.
 
 :::info
-Read [Stable Versions](./stable-versions.md) to find out the stable version roadmap and details about the currently supported version of the Mia-Platform products.
+Read [Versions and maintenance](./versions-and-maintenance.md) to find out how Mia-Platform versions are released and maintained, and which versions are currently supported.
 :::
 
 :::note

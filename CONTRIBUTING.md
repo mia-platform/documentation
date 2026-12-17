@@ -538,133 +538,93 @@ Here is a look at the incredible features we are developing for you.
 
 ## Gantt component
 
-To create or update a chart, the process is very simple:
+The Gantt component draws the phases of Mia-Platform versions over time, as a chart or as a table. It is used in the [Versions and maintenance](./release-notes/versions-and-maintenance.md) page, and its data is in `/src/config/versions-maintenance.json`.
 
-1.  **✍️ Write the Content**: You will enter all dates and tasks into a configuration file (JSON).
-2.  **📍 Add to the Page**: You will insert a short snippet of code into your `.mdx` page to display the chart or table.
+### When to update the data
 
----
+Update `/src/config/versions-maintenance.json` when:
 
-### ### 1. Where to Put Your Content File
+- a Major or Fall release reaches Preview or GA, or its planned dates change;
+- a release changes phase (Active, Maintenance) or leaves maintenance: remove the versions that are no longer maintained;
+- the period shown in the chart has to move forward.
 
-The configuration file that contains all your chart data must be saved in a specific location.
+The phases follow the rules explained in the [Versions and maintenance](./release-notes/versions-and-maintenance.md) page:
 
-* **Content Files (.json)**
-  * Save them here: `/src/config/`
-  * *Example: `/src/config/version_roadmap.json`*
+- the latest GA release, Major or Fall, is in the **Active** phase until the next release reaches GA;
+- a Major is in **Maintenance** from the GA of the Fall of the same year to the GA of the next Major;
+- the latest release of each of the two previous Majors stays in **Maintenance**, so a Fall leaves it when the third Major after it reaches GA.
 
----
+### Writing the data
 
-### ### 2. Writing the Content (The JSON File)
+The JSON file has two sections: `timeline` (the time axis of the chart) and `tasks` (one entry per version).
 
-The JSON file is the "brain" of your chart. It is divided into two main sections: `timeline` (the time axis) and `tasks` (the bars on the chart).
+#### `timeline`
 
-#### #### The `timeline`
+List every quarter shown in the chart:
 
-This section defines the entire time scale that will be visible in the chart. You must specify every quarter you want to display.
+- `year`: the year;
+- `quarter`: the name of the quarter (e.g. `Q4`);
+- `months`: the abbreviated English names of its months (`Jan`, `Feb`, `Mar`, `Apr`, `May`, `Jun`, `Jul`, `Aug`, `Sep`, `Oct`, `Nov`, `Dec`).
 
-* `year`: The year.
-* `quarter`: The name of the quarter (e.g., "Q4").
-* `months`: The abbreviated names of the months in that quarter.
+Bars that go past the last month of the timeline fade out on the right, and the legend explains it. Parts of a bar before the first month are not shown.
+
+#### `tasks`
+
+Each task is a version:
+
+- `name`: the version shown in the first column (e.g. `v16.0.x`);
+- `type`: the kind of release shown in the table (e.g. `Major`, `Fall`, `Latest release of v14`);
+- `preview`: the date the version reached Preview, shown in the table. Omit it to show `N/A`;
+- `ga`: the date the version reached GA, shown in the table. Omit it to show `N/A`;
+- `phases`: the phases of the version, in order. Each phase has:
+  - `phase`: one of `preview`, `active`, `maintenance`;
+  - `start` and `end`: the dates the phase starts and ends.
+
+Dates use one of two formats:
+
+- `YYYY-MM-DD` for a date that is decided (e.g. `2027-06-17`);
+- `YYYY-MM` for a date that is not planned yet (e.g. `2028-06`): it is shown as `June 2028 (to be planned)` and drawn in the middle of the month.
+
+A missing or `null` date is shown as `TBD`.
+
+The table takes the end of the `active` phase as *End of Active* and the end of the last `maintenance` phase as *End of Maintenance*. The current phase of each version, the colors of the rows and the bars of the phases already ended are computed from the current date.
+
+#### Example
 
 ```json
 {
   "timeline": [
+    {"year": 2027, "quarter": "Q2", "months": ["Apr", "May", "Jun"]},
+    {"year": 2027, "quarter": "Q3", "months": ["Jul", "Aug", "Sep"]},
+    {"year": 2027, "quarter": "Q4", "months": ["Oct", "Nov", "Dec"]}
+  ],
+  "tasks": [
     {
-      "year": 2024,
-      "quarter": "Q4",
-      "months": ["Oct", "Nov", "Dec"]
-    },
-    {
-      "year": 2025,
-      "quarter": "Q1",
-      "months": ["Jan", "Feb", "Mar"]
-    },
-    {
-      "year": 2025,
-      "quarter": "Q2",
-      "months": ["Apr", "May", "Jun"]
+      "name": "v16.0.x",
+      "type": "Major",
+      "preview": "2027-05-18",
+      "ga": "2027-06-17",
+      "phases": [
+        {"phase": "preview", "start": "2027-05-18", "end": "2027-06-17"},
+        {"phase": "active", "start": "2027-06-17", "end": "2027-11"},
+        {"phase": "maintenance", "start": "2027-11", "end": "2028-06"}
+      ]
     }
   ]
 }
-
 ```
 
-> **Important**: Make sure the `timeline` covers the entire period of your tasks. If a task has a date that falls outside the timeline, it will not be displayed correctly.
+### Adding the Gantt to a page
 
-#### #### The `tasks`
-
-This section defines the bars that will appear on the chart. Each object represents a single task or version.
-
-* `name`: The name that will appear on the bar (e.g., "v13.1.x").
-* `start`: The start date, in **YYYY-MM-DD** format.
-* `end`: The end date, in **YYYY-MM-DD** format.
-
-```json
-{
-  "tasks": [
-    {"name": "v13.1.x", "start": "2024-10-24", "end": "2025-01-16"},
-    {"name": "v13.3.x", "start": "2025-01-16", "end": "2025-04-17"}
-  ]
-}
-```
-
-> **Warning**: The date format `YYYY-MM-DD` (e.g., `2025-04-17`) is **mandatory** and must be followed exactly.
-
-#### Complete Example to Copy
-
-Here is a full template you can copy, save into a new file in `/src/config/`, and modify with your own data.
-
-```json
-{
-  "timeline": [
-    {"year": 2024, "quarter": "Q4", "months": ["Oct", "Nov", "Dec"]},
-    {"year": 2025, "quarter": "Q1", "months": ["Jan", "Feb", "Mar"]},
-    {"year": 2025, "quarter": "Q2", "months": ["Apr", "May", "Jun"]},
-    {"year": 2025, "quarter": "Q3", "months": ["Jul", "Aug", "Sep"]},
-    {"year": 2025, "quarter": "Q4", "months": ["Oct", "Nov", "Dec"]}
-  ],
-  "tasks": [
-    {"name": "v13.1.x", "start": "2024-10-24", "end": "2025-01-16"},
-    {"name": "v13.3.x", "start": "2025-01-16", "end": "2025-04-17"},
-    {"name": "v13.7.x", "start": "2025-04-17", "end": "2025-07-17"},
-    {"name": "v14.0.x", "start": "2025-07-17", "end": "2025-10-23"}
-  ]
-}
-```
-
-### ### 3. Adding the Gantt to the Page
-
-Once your JSON file is created, you can display it on your `.mdx` page. The component is flexible and can display the same data in two different ways: as a **chart** or as a **table**.
-
-#### #### Option 1: Display the Gantt Chart (Default)
-
-This is the main view with colored bars. The color changes automatically: past tasks, the current one, and future tasks will all have different colors.
-
-To use it, import your configuration file and add the component tag.
+Import the component and the JSON file, then add the component. By default it draws the chart; add `renderAs="table"` to show the same data as a table.
 
 ```mdx
-import GanttChart from '@site/src/components/GanttChart';
-import ganttData from '@site/src/config/version_roadmap.json';
+import GanttChart from "@site/src/components/Gantt/";
+import VersionsMaintenance from "@site/src/config/versions-maintenance.json";
 
-## Version Roadmap
+<GanttChart config={VersionsMaintenance} />
 
-<GanttChart config={ganttData} />
-```
-
-#### #### Option 2: Display a Table
-
-If you prefer a simpler, text-based view, you can show the same data in a sorted table. The dates will be automatically formatted for better readability.
-
-To do this, add the `renderAs="table"` option to the component.
-
-```mdx
-import GanttChart from '@site/src/components/GanttChart';
-import ganttData from '@site/src/config/version_roadmap.json';
-
-## Version Table
-
-<GanttChart config={ganttData} renderAs="table" />
+<GanttChart config={VersionsMaintenance} renderAs="table" />
 ```
 
 ## Changelog component
