@@ -55,6 +55,8 @@ A release enters **Maintenance** when it leaves the Active phase. The following 
 - the **Major of the current year**, once the Fall release reaches GA, until the next Major reaches GA (for example, v16.0 from the GA of v16.5 to the GA of v17.0);
 - the **two previous Major versions**, each on the latest patch of its latest release (for example, when v16 is the current Major, v15 and v14).
 
+A Major version in Maintenance phase means the latest patch of its latest release.
+
 During this phase these versions receive **security patches** only, as stated in the [Version policy](/release-notes/info/version_policy).
 
 When a new Major reaches GA, the oldest Major in Maintenance leaves it and no longer receives updates. In practice, a Fall release stays in Maintenance until the third Major after it reaches GA (for example, v15.2 until the GA of v18.0).
@@ -66,8 +68,6 @@ When a new Major reaches GA, the oldest Major in Maintenance leaves it and no lo
 | GA of v16.0 | v16.0 | v15, v14 | v13 and older |
 | GA of v16.5 | v16.5 | v16.0, v15, v14 | v13 and older |
 | GA of v17.0 | v17.0 | v16, v15 | v14 and older |
-
-In the Maintenance column, a Major version such as v15 means the latest patch of its latest release.
 
 ## Supported versions
 
