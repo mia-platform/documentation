@@ -7,6 +7,10 @@ sidebar_label: Versions and maintenance
 import GanttChart from "@site/src/components/Gantt/";
 import VersionsMaintenance from "@site/src/config/versions-maintenance.json";
 
+:::info
+Starting from **November 19th, 2026**, Mia-Platform follows the release and maintenance process described in this page, which replaces the previous stable versions.
+:::
+
 Mia-Platform releases two main versions every year:
 
 - the **Major** release (for example v16.0), announced in May and generally available in June;
@@ -81,7 +85,7 @@ Dates may change. More precise dates will be reported in this page as each trans
 
 ## What changed from stable versions
 
-Previously, Mia-Platform published a stable version every quarter, each with a Maintenance Time Window of about three months.
+Until November 19th, 2026, Mia-Platform published a stable version every quarter, each with a Maintenance Time Window of about three months.
 
 The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the two previous Major versions.
 
