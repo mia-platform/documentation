@@ -8,10 +8,10 @@ import Accordion from '@site/src/components/Accordion/index.js';
 import dataAccordion from '@site/src/config/release-notes/release-note-v15-2-3.json';
 
 :::info
-Mia-Platform v15.2.3 now in Preview and will be generally available on X!
+Mia-Platform v15.2.3 now in Preview and will be generally available on 14th January!
 :::
 
-_Dec 16th, 2026_
+_Dec 17th, 2026_
 
 ## Other New Features, Improvements and Bug Fixes
 
@@ -19,15 +19,30 @@ _Dec 16th, 2026_
 
 ## How to update
 
-To move from Mia-Platform v15.2.2 to v15.2.3, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/requirements/installation-guidelines/overview).
+To move from Mia-Platform v15.2.2 to v15.2.3, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/15.2.3/requirements/installation-guidelines/overview).
 
 ### Helm chart versions
 
 | Product | Helm Chart | Version | Upgrade guide |
 |---|---|---|---|
-| **Console** | `mia-console` | `15.2.3-beta.0` | [How to upgrade](/docs/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
+| **Homepage & RBAC** | `services` | `0.6.0-preview.0` | [How to upgrade](/docs/15.2.3/requirements/installation-guidelines/shared-services/services/how-to-upgrade) |
+| **Catalog** | `catalog` | `0.5.21-preview.1` | [How to upgrade](/docs/15.2.3/requirements/installation-guidelines/catalog/how-to-upgrade) |
+| **AI Foundry** | `ai-foundry` | `0.6.2-preview.0` | [How to upgrade](/docs/15.2.3/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
+| **Console** | `mia-console` | `15.2.3-beta.0` | [How to upgrade](/docs/15.2.3/requirements/installation-guidelines/console/self-hosted/how-to-upgrade) |
 
 ### Upgrade notes
+
+#### Homepage & RBAC: from 0.5.4 to 0.6.0-preview.0
+
+No manual action required: install the new chart version.
+
+#### Catalog: from 0.5.20 to 0.5.21-preview.1
+
+No manual action required: install the new chart version.
+
+#### AI Foundry: from 0.5.3 to 0.6.2-preview.0
+
+Manual action required before you install the new chart version. See the [AI Foundry upgrade guide](/docs/15.2.3/requirements/installation-guidelines/ai-foundry/how-to-upgrade#from-053-to-062-preview0-mia-platform-v1522-to-v1523) for the steps.
 
 #### Console: from 15.2.0-4 to 15.2.3-beta.0
 
@@ -48,7 +63,7 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>keycloak-realm-management v0.1.57</strong></summary>
+<summary><strong>keycloak-realm-management v0.1.59</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
@@ -57,66 +72,66 @@ Click on each chart to expand its full image list.
 </details>
 
 <details>
-<summary><strong>services v0.5.4</strong></summary>
+<summary><strong>services v0.6.0-preview.0</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
 | docker.io/redis | 8.4.0 |
-| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.12 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.13 |
 | nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
 | nexus.mia-platform.eu/core/swagger-aggregator | 3.10.2 |
 | nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.4.0-nocache |
 | nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
-| nexus.mia-platform.eu/platform/services/homepage | 0.7.5 |
+| nexus.mia-platform.eu/platform/services/homepage | 0.8.4 |
 | nexus.mia-platform.eu/platform/services/mcp-server | 0.1.0 |
-| nexus.mia-platform.eu/platform/services/rbac-management | 0.5.2 |
+| nexus.mia-platform.eu/platform/services/rbac-management | 0.6.0 |
 | docker.io/alpine/psql | 18.4 |
 | docker.io/curlimages/curl | 8.11.1 |
 
 </details>
 
 <details>
-<summary><strong>catalog v0.5.20-preview.1</strong></summary>
+<summary><strong>catalog v0.5.21-preview.1</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
 | docker.io/apache/kafka | 4.2.0 |
 | docker.io/redis | 8.4.0 |
-| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.12 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.13 |
 | nexus.mia-platform.eu/ai-resources/secret-store-service | 0.1.3 |
 | nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
-| nexus.mia-platform.eu/catalog/catalog-engine | 0.12.1 |
-| nexus.mia-platform.eu/catalog/catalog-mcp-server | 0.5.0 |
-| nexus.mia-platform.eu/catalog/catalog-website | 0.8.1 |
+| nexus.mia-platform.eu/catalog/catalog-engine | 0.13.3 |
+| nexus.mia-platform.eu/catalog/catalog-mcp-server | 0.6.0 |
+| nexus.mia-platform.eu/catalog/catalog-website | 0.9.3 |
 | nexus.mia-platform.eu/catalog/items-consumer | 0.2.0 |
 | nexus.mia-platform.eu/catalog/items-producer | 0.2.0 |
 | nexus.mia-platform.eu/core/swagger-aggregator | 3.10.2 |
 | nexus.mia-platform.eu/data-fabric/stream-processor | 0.8.1-postgres |
 | nexus.mia-platform.eu/p4samd/core/policy-engine | v0.12.2 |
-| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.3.0-nocache |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.4.0-nocache |
 | nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.2 |
 | nexus.mia-platform.eu/plugins/smtp-mail-notification-service | 3.5.2 |
 
 </details>
 
 <details>
-<summary><strong>ai-foundry v0.5.3-preview.0</strong></summary>
+<summary><strong>ai-foundry v0.6.2-preview.0</strong></summary>
 
 | Image repository | Version |
 |---|:---:|
 | docker.io/redis | 8.4.0 |
-| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.12 |
-| nexus.mia-platform.eu/ai-foundry/ai-foundry-be | 0.1.9 |
-| nexus.mia-platform.eu/ai-foundry/ai-foundry-bff | 0.5.3 |
-| nexus.mia-platform.eu/ai-foundry/ai-foundry-mcp-server | 0.3.0 |
-| nexus.mia-platform.eu/ai-foundry/ai-foundry-provisioner | 0.3.1 |
-| nexus.mia-platform.eu/ai-foundry/ai-foundry-website | 0.9.3 |
+| nexus.mia-platform.eu/ai-foundry/adk-be-app | 0.8.13 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-be | 0.2.0 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-bff | 0.5.4 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-mcp-server | 0.4.0 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-provisioner | 0.3.2 |
+| nexus.mia-platform.eu/ai-foundry/ai-foundry-website | 0.9.4 |
 | nexus.mia-platform.eu/ai-foundry/ai-foundry-workflows | 0.1.7 |
 | nexus.mia-platform.eu/ai-resources/secret-store-service | 0.1.3 |
 | nexus.mia-platform.eu/ai-resources/workspace-runner | 0.1.2 |
 | nexus.mia-platform.eu/ai-resources/workspace-service | 0.1.2 |
 | nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.36.2 |
-| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.2.2-nocache |
+| nexus.mia-platform.eu/platform/auth/access-control/ext-authz | 0.4.0-nocache |
 | nexus.mia-platform.eu/platform/auth/authtool/authtool-bff | 0.5.3 |
 
 </details>
@@ -147,7 +162,7 @@ Click on each chart to expand its full image list.
 | docker.io/envoyproxy/ratelimit | 19f2079f |
 | nexus.mia-platform.eu/back-kit/mfe-toolkit-on-prem | 1.3.14 |
 | nexus.mia-platform.eu/cache/envoyproxy/envoy | v1.40.2 |
-| nexus.mia-platform.eu/console/aggregated-website | 1.6.5 |
+| nexus.mia-platform.eu/console/aggregated-website | 1.6.6 |
 | nexus.mia-platform.eu/console/backend | 33.4.0 |
 | nexus.mia-platform.eu/console/catalog-service | 1.8.0 |
 | nexus.mia-platform.eu/console/deploy-service | 8.4.1 |
@@ -162,7 +177,7 @@ Click on each chart to expand its full image list.
 | nexus.mia-platform.eu/console/mia-craft-bff | 1.2.6 |
 | nexus.mia-platform.eu/console/notification-provider | 2.2.6 |
 | nexus.mia-platform.eu/console/project-service | 2.2.0 |
-| nexus.mia-platform.eu/console/rbac-manager-bff | 2.2.0 |
+| nexus.mia-platform.eu/console/rbac-manager-bff | 2.2.1 |
 | nexus.mia-platform.eu/console/scripts/bindings-cleaner | 1.2.3 |
 | nexus.mia-platform.eu/console/scripts/configuration-history-cleaner | 0.4.2 |
 | nexus.mia-platform.eu/console/scripts/marketplace-sync | 10.11.1 |

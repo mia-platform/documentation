@@ -50,6 +50,16 @@ helm upgrade --install services . \
 
 ## Version-specific notes
 
+### From 0.5.4 to 0.6.0-preview.0 (Mia-Platform v15.2.2 to v15.2.3)
+
+No manual action required: install the new chart version.
+
+Also note:
+
+- The new top-level `products` map (`ai-foundry`, `ai-services`, `authz`, `catalog`, `console`, `flow`) decides which products get their built-in authorization resources, system roles, built-in groups and service accounts seeded by the `seedAuthzResources`, `seedSystemRoles`, `seedBuiltinGroups` and `seedServiceAccounts` hooks. Every product is enabled by default except Flow: if you use Flow, set `products.flow.enabled: true`. The seeds never delete, so disabling a product after it was seeded stops reconciling its resources but leaves them in place.
+- The new optional `hooks.seedServiceAccounts.extraData` adds custom service accounts on top of the default `data`, which is kept. An entry whose `client_id` is already in `data` is rejected.
+- When `hooks.seedServiceAccounts.enabled` is `true`, the default `data` now also seeds the `console-iam` service account (product `console`) and the `ai-foundry` service account (product `ai-foundry`, used by `ai-foundry-be` to read the principal directory).
+
 ### From 0.5.2 to 0.5.4 (Mia-Platform v15.2.0 to v15.2.1)
 
 No manual action required: install the new chart version.

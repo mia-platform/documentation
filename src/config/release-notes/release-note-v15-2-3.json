@@ -1,5 +1,27 @@
 [
   {
+    "title": "Catalog",
+    "icon": "catalog",
+    "defaultOpen": true,
+    "type": "versions",
+    "items": {
+      "newFeatures": [
+        {
+          "title": "Ready-to-use Governance templates",
+          "description": [
+            "Mia-Platform v15.2.3 adds ready-to-use templates for Governance Rules, Scorecards and Campaigns. Teams can start the most common compliance checks right away, without building them from scratch:",
+            "- **CVE vulnerability monitoring**: track known vulnerabilities in your components.",
+            "- **GitLab access tokens expiration**: keep track of when GitLab access tokens expire.",
+            "- **Kubernetes certificates expiration**: keep track of when Kubernetes certificates expire.",
+            "See [Rules](/docs/products/catalog/basic-concepts/evaluation-criteria#templates), [Scorecards](/docs/products/catalog/basic-concepts/scorecards#templates), and [Campaigns](/docs/products/catalog/basic-concepts/campaigns#templates) for how templates work."
+          ]
+        }
+      ],
+      "improvements": [],
+      "bugFixes": []
+    }
+  },
+  {
     "title": "Fast Data",
     "icon": "fast-data",
     "defaultOpen": false,
