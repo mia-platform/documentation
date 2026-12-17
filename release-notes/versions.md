@@ -21,7 +21,7 @@ In particular, many **Runtime Components** have new versions that fix security v
 
 ## [v15.2.2](/release-notes/v15.2.2.mdx)
 
-*Dec 4th, 2026*
+*Dec 17th, 2026*
 
 Mia-Platform v15.2.2 includes improvements to the Mia-Platform Suite, in particular:
 
