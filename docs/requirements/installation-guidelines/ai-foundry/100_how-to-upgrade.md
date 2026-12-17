@@ -52,6 +52,31 @@ helm upgrade ai-foundry . \
 
 ## Version-specific upgrade notes
 
+### From 0.5.3 to 0.6.2-preview.0 (Mia-Platform v15.2.2 to v15.2.3)
+
+1. Set the account `ai-foundry-be` uses to read the principal directory, for the person pickers and the tenant team members. While `aiFoundryBe.config.authzServiceClientId` is empty, the pickers answer `503`. Use the `ai-foundry` client that the Realm Management chart declares, and keep `authorizationServer.issuer` set:
+
+   ```yaml
+   aiFoundryBe:
+     config:
+       authzServiceClientId: ai-foundry
+   ```
+
+2. Add the credential of that account to the `ai-foundry-be` Secret. The `ai-foundry` client authenticates with a signed JWT, so set `secrets.aiFoundryBeKeys.authzServicePrivateKey`, the private key `ai-foundry-be` signs its token requests with:
+
+   ```yaml
+   secrets:
+     aiFoundryBeKeys:
+       authzServicePrivateKey: "<private key>"
+   ```
+
+   If you manage the Secret outside the chart (`secrets.aiFoundryBeKeys.enabled: false`), add the `authzServicePrivateKey` key to it. With `secrets.aiFoundryBeKeys.enabled: true`, the chart fails to render when `authzServiceClientId` is set and neither `authzServicePrivateKey` nor `authzServiceClientSecret` is. It also fails when `authorizationServer.issuer` is empty.
+
+Also note:
+
+- The account needs the `urn:mia-platform-internal:role:authz:identities:viewer` system role, which the Homepage & RBAC `seedServiceAccounts` hook assigns to the `ai-foundry` client.
+- The optional `aiFoundryBe.config.authzServiceKeyId` sets the key ID of the signed JWT.
+
 ### From 0.5.2 to 0.5.3 (Mia-Platform v15.2.1 to v15.2.2)
 
 1. If `catalogUrl` is set, review the new `aiFoundryProvisioner.seedRegisteredViaApply` value (default `true`) before you upgrade. With it on, the provisioner seeds MCP servers, models and LLM credentials through the Catalog bulk apply, like every other shipped item, and the first seeding pass after the upgrade resets the `metadata.state` of each of these items to the one in its manifest: items in `draft` become `published`, and a state an administrator chose is reset too. Before you upgrade, run the provisioner with `--seed --dry-run` and the setting on to list the items it would reset, or set the value to `false` until you have reviewed them:
