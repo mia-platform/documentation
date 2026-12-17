@@ -18,7 +18,7 @@ import versionsMap from '../../../versionsMap.json'
 function CanaryVersionLabel() {
   return (
     <div>
-        { 'This is unreleased documentation for the Mia-Platform Console version currently under development.' }
+        { 'This is unreleased documentation for the Mia-Platform Suite version currently under development.' }
         { 'This ' }
         <b>{ 'Canary' }</b>
         { ' documentation is visible only in development mode.' }
@@ -29,7 +29,7 @@ function CanaryVersionLabel() {
 function NextVersionLabel() {
   return (
     <div>
-      { 'This is the documentation for the Mia-Platform Console version currently available ' }
+      { 'This is the documentation for the Mia-Platform Suite version currently available ' }
       <b>{ 'in Preview.' }</b>
     </div>
   )
@@ -40,7 +40,7 @@ function LtsVersionLabel() {
     <div>
       { 'This is the documentation for a ' }
       <b>{ 'supported version' }</b>
-      { ' of the Mia-Platform Console. See ' }
+      { ' of the Mia-Platform Suite. See ' }
       <Link to="/release-notes/versions-and-maintenance">{ 'Versions and maintenance' }</Link>
       { ' to find out how long it is maintained.' }
     </div>
