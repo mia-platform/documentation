@@ -39,8 +39,10 @@ function LtsVersionLabel() {
   return (
     <div>
       { 'This is the documentation for a ' }
-      <b>{ 'stable version' }</b>
-      { ' of the Mia-Platform Console.' }
+      <b>{ 'supported version' }</b>
+      { ' of the Mia-Platform Console. See ' }
+      <Link to="/release-notes/versions-and-maintenance">{ 'Versions and maintenance' }</Link>
+      { ' to find out how long it is maintained.' }
     </div>
   )
 }
