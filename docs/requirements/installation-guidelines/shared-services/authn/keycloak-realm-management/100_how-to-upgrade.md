@@ -89,15 +89,17 @@ All imports are safe to run in any order and any number of times, the `no-delete
 
 ## Chart version migration notes
 
-### From 0.1.55 to 0.1.57 (Mia-Platform v15.2.1 to v15.2.2)
+### From 0.1.55 to 0.1.59 (Mia-Platform v15.2.1 to v15.2.2)
 
 No manual action required: install the new chart version.
 
 Also note:
 
-- With `products.aiFoundry: true`, the `ai-foundry-provisioner` client now carries the `ai-foundry-internal-api` audience. The AI Foundry chart `0.5.3-preview.0` uses it for the provisioner calls to `ai-foundry-be` (`aiFoundryProvisioner.audience`): see the AI Foundry upgrade guide.
+- With `products.aiFoundry: true`, the `ai-foundry-provisioner` client now carries the `ai-foundry-internal-api` audience. The AI Foundry chart `0.5.3` uses it for the provisioner calls to `ai-foundry-be` (`aiFoundryProvisioner.audience`): see the AI Foundry upgrade guide.
 - The new optional `products.consoleNext` value (default `false`) enables Console Next. Set it together with `urls.consoleNext`, the Console Next base URL. The chart then creates the `mia:console-next` client scope and the `console-next-api` and `console-next-website-bff` clients, and adds the `mia:console-next` scope to the Flow clients when `products.flow` is also enabled.
 - With `products.flow: true`, the chart now also creates the `flow-sandbox-gateway` service account client, with the `service-account-flow-sandbox-gateway` user, and the `flow-cli` public client. `flow-sandbox-gateway` authenticates with a signed JWT and reads its key from `<urls.flow>/.well-known/flow-sandbox-gateway/jwks.json`, so no client secret is needed.
+- With `products.catalog: true`, the chart now also creates the `catalog-cli` public client for the Catalog CLI. It uses PKCE (`S256`), accepts redirects to `http://127.0.0.1/*` and adds the `catalog-token-exchange` audience to its tokens. No values are needed.
+- The token-exchange clients of the enabled products (`authz-token-exchange`, `ai-foundry-token-exchange`, `catalog-token-exchange`, `console-token-exchange` and `flow-token-exchange`) now have `email` as default client scope, so the tokens they issue carry the `email` claim. No values are needed.
 
 ### From 0.1.35 to 0.1.55 (Mia-Platform v15.1.1 to v15.2.0)
 
