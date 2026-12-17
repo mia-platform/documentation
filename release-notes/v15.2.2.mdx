@@ -10,7 +10,7 @@ _Dec 17th, 2026_
 
 ### Lifecycle for AI Foundry resources
 
-AI Foundry resources, such as agents, playbooks, prompts, skills and tools, now follow a **Lifecycle**, just like Catalog items. Each resource shows its current state, and from AI Foundry you can move it between the states its lifecycle allows, with no approval needed. AI Foundry resources use a built-in lifecycle defined in the Catalog, which cannot be modified or replaced. See the official [Lifecycles documentation](/docs/15.2.2/products/catalog/basic-concepts/lifecycles#lifecycle-of-ai-foundry-resources).
+AI Foundry resources, such as agents, playbooks, prompts, skills and tools, now follow a **Lifecycle**, just like Catalog items. Each resource shows its current state, and from AI Foundry you can move it between the states its lifecycle allows, with no approval needed. AI Foundry resources use a built-in lifecycle defined in the Catalog, which cannot be modified or replaced. See the official [Lifecycles documentation](/docs/products/catalog/basic-concepts/lifecycles#lifecycle-of-ai-foundry-resources).
 
 :::info
 Existing AI Foundry resources are moved to the **Draft** state when you update to v15.2.2. Review your resources after the update and move the ones already in use to the right state.
@@ -18,15 +18,15 @@ Existing AI Foundry resources are moved to the **Draft** state when you update t
 
 ## How to update
 
-To move from Mia-Platform v15.2.1 to v15.2.2, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/15.2.2/requirements/installation-guidelines/overview).
+To move from Mia-Platform v15.2.1 to v15.2.2, update the Helm charts listed below. Products not listed here stay on the chart versions of the previous release notes. For the complete installation sequence, see the [Installation Guidelines](/docs/requirements/installation-guidelines/overview).
 
 ### Helm chart versions
 
 | Product | Helm Chart | Version | Upgrade guide |
 |---|---|---|---|
-| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.59` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
-| **Catalog** | `catalog` | `0.5.20` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/catalog/how-to-upgrade) |
-| **AI Foundry** | `ai-foundry` | `0.5.3` | [How to upgrade](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
+| **Auth — Realm Management** | `keycloak-realm-management` | `0.1.59` | [How to upgrade](/docs/requirements/installation-guidelines/shared-services/authn/keycloak-realm-management/how-to-upgrade) |
+| **Catalog** | `catalog` | `0.5.20` | [How to upgrade](/docs/requirements/installation-guidelines/catalog/how-to-upgrade) |
+| **AI Foundry** | `ai-foundry` | `0.5.3` | [How to upgrade](/docs/requirements/installation-guidelines/ai-foundry/how-to-upgrade) |
 
 ### Upgrade notes
 
@@ -40,7 +40,7 @@ No manual action required: install the new chart version.
 
 #### AI Foundry: from 0.5.2 to 0.5.3
 
-Manual action required before you install the new chart version. See the [AI Foundry upgrade guide](/docs/15.2.2/requirements/installation-guidelines/ai-foundry/how-to-upgrade#from-052-to-053-mia-platform-v1521-to-v1522) for the steps.
+Manual action required before you install the new chart version. See the [AI Foundry upgrade guide](/docs/requirements/installation-guidelines/ai-foundry/how-to-upgrade#from-052-to-053-mia-platform-v1521-to-v1522) for the steps.
 
 ## Bill of materials
 
