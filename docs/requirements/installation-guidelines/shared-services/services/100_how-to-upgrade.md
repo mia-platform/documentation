@@ -50,7 +50,7 @@ helm upgrade --install services . \
 
 ## Version-specific notes
 
-### From 0.5.4 to 0.6.0-preview.0 (Mia-Platform v15.2.2 to v15.2.3)
+### From 0.5.4 to 0.5.20-preview.1 (Mia-Platform v15.2.2 to v15.2.3)
 
 No manual action required: install the new chart version.
 
