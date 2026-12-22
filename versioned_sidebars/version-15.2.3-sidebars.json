@@ -1782,10 +1782,6 @@
       "id": "getting-started/handbooks/handbooks"
     },
     {
-      "id": "getting-started/videos/videos",
-      "type": "doc"
-    },
-    {
       "collapsed": true,
       "type": "category",
       "label": "FAQs",

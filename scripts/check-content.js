@@ -21,8 +21,6 @@ const filesToExcludeFromSidebarCheck = [
   "microfrontend-composer/back-kit/*",
   "microfrontend-composer/composer/*",
   "requirements/self-hosted/installation-chart/*",
-  "getting-started/videos/*",
-  "getting-started/videos/subtitle/*",
   "console/videos/*",
   "console/videos/subtitle/*",
   "fast_data/videos/*",

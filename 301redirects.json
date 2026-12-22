@@ -692,7 +692,7 @@
     "addedOn": "2023-09-28"
   },
   "/docs/getting_started/video_pills/video_pills": {
-    "destination": "/docs/getting-started/videos/",
+    "destination": "/docs/getting-started/mia-platform-overview",
     "addedOn": "2023-09-28"
   },
   "/docs/business_suite/backoffice/data_flow": {
@@ -5550,5 +5550,9 @@
   "/release-notes/stable-versions": {
     "destination": "/release-notes/versions-and-maintenance",
     "addedOn": "2026-12-16"
+  },
+  "/docs/([0-9.]+/)?getting-started/videos/?": {
+    "destination": "/docs/$1getting-started/mia-platform-overview",
+    "addedOn": "2026-12-22"
   }
 }
