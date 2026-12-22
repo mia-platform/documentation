@@ -74,7 +74,7 @@ The Console super user becomes the **Console Super User** system role (`urn:mia-
 
 Before, only a user in the `manage_users` group or a Console super user could create custom roles, in the CMS. A custom role was defined once for the whole installation, and then bound to specific users or groups on specific Console resources of a Company.
 
-After, custom Console roles belong to a tenant. A **Super Admin**, an **Organization Admin** or an **Administration tenant admin** creates them from the **Roles** page of the tenant in Administration, and then assigns them to users, groups and service accounts. A Company Owner cannot create or edit custom Console roles: in the Console they can only see which users have one.
+After, custom Console roles belong to a single tenant and are created and assigned in Administration, as the custom roles of every other product of the Suite (see [How to assign roles and permissions](/products/mia-platform-suite/rbac_management.md#how-to-assign-roles-and-permissions)). A Company Owner cannot create or edit custom Console roles: in the Console they can only see which users have one.
 
 The migration creates every custom role that had bindings in the CMS in each tenant where those bindings existed, and carries over the bindings.
 
@@ -82,10 +82,10 @@ The migration creates every custom role that had bindings in the CMS in each ten
 
 The **Create Company** button and flow are removed from the Console and from the CMS. When you open the Console, the list of Companies shows exactly the tenants where you have at least one Console role, so a new Company starts as a new tenant in Administration:
 
-1. An Administration tenant admin, or a role with the same permissions, creates the tenant in Administration and adds you to it as a user.
-2. The tenant admin assigns you, from Administration, the **Company Owner** Console role on the tenant (scope **Entire tenant**).
+1. An **Organization Admin** or a **Super Admin** creates the tenant in Administration and adds you to it as a user.
+2. An admin of the tenant in Administration (an Administration tenant admin, an Organization Admin or a Super Admin) assigns you the **Company Owner** Console role on the tenant (scope **Entire tenant**).
 3. You open the Console: the new Company is in your list of Companies, with you as its Company Owner.
-4. The other users of the organization are always added to the tenant from Administration, by an Administration tenant admin: the Console cannot invite or add users.
+4. The other users of the organization are always added to the tenant from Administration, by an admin of the tenant: the Console cannot invite or add users.
 5. From the **Users**, **Groups** and **Service Accounts** sections of the Company and of its Projects, you assign the Console roles to the identities of the tenant, on the Company, on its Projects or on their Environments, with the role hierarchy checks you already know.
 
 ### Where to assign the Console roles
