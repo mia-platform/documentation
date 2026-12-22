@@ -65,7 +65,7 @@ The behavior described above is the default. On-premises installations can enabl
 - users and groups provisioned via [SCIM](#automatic-provisioning-via-scim) also apply to the Console;
 - in the Console, users are no longer invited or removed: only the Console roles are assigned and unassigned.
 
-Without the flags, Console and Administration stay independent, as described above. See [Centralized User Management](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md) to enable it.
+Without the flags, Console and Administration stay independent, as described above. See [what stays the same and what changes](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md#what-stays-the-same-and-what-changes) with Centralized User Management, and how to enable it.
 
 ### Catalog & AI Foundry
 

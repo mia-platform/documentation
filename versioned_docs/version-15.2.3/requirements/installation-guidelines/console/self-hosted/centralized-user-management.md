@@ -20,14 +20,105 @@ Centralized User Management is available only to installations that run the Mia-
 **Installations that run only the Console cannot enable it**: they keep the Console user management, with the flags disabled.
 :::
 
-## What changes when you enable it
+## What stays the same and what changes
 
-- **Console CMS**: the User Management sections of the CMS are turned off.
-- **Console, Users, Groups and Service Accounts sections**: they show the identities of the tenant that the Company is linked to in Administration. Users are no longer invited to or removed from the Company in the Console: you only assign and unassign the Console roles, scoped to the Company, its Projects or its Environments.
-- **Administration**: you view and manage the Console identities and roles, custom roles included, from the Administration section of the tenant.
-- **SCIM**: users and groups provisioned via SCIM are also applied to the Console.
-- **Companies**: each Company is linked to a tenant in Administration. On-premises installations have a single organization, `default`, and each Company gets its own tenant in it. The old installation-wide CMS groups become system roles, and the custom Console roles are created in the tenants that use them.
-- **Company creation**: the Create Company function of the Console is turned off, because a new Company follows the creation of a new tenant in Administration.
+Centralized User Management changes **where** the Console identities and roles are managed, not **how** the Console protects its resources.
+
+What stays the same:
+
+- **The Console resource hierarchy**: Company, Project and Environment.
+- **The built-in Console roles** and what they grant: Company Owner, Project Administrator, Maintainer, Developer, Reporter and Guest.
+- **The role assignment flow in the Console**: you still assign a Console role to a user, group or service account on a Company, a Project or an Environment, with the role hierarchy checks of the Console.
+- **The existing access**: the migration carries over the users, groups, service accounts and role bindings of every Company, so nobody loses or gains access when you turn the feature on.
+
+### At a glance
+
+| Topic | Before (default) | After (Centralized User Management) |
+|---|---|---|
+| Users, groups and service accounts | Managed by the Console, separately from the rest of the Suite | Managed in Administration, shared with the other products of the Suite |
+| Companies | A Console entity, separate from the tenants of the other products | Each Company is migrated into a tenant of its own: a Company is a tenant |
+| SCIM provisioning | Not supported by the Console | Users and groups provisioned via SCIM apply to the Console too |
+| User Management sections of the Console CMS | Available: bindings created by hand, custom Console roles built from a subset of the Console permissions | Removed: the same actions are done in Administration |
+| Installation-wide CMS groups | Groups such as `console_cms` or `manage_users` | System roles in Administration |
+| Custom Console roles | Created in the CMS at installation level, then bound to users or groups on specific Console resources | Created in Administration by a tenant, organization or super admin, for a single tenant |
+| Company creation | **Create Company** in the Console and in the CMS | Removed: you create a tenant in Administration |
+| Company level of the Console | **IAM**, **Users**, **Groups** and **Service Accounts** sections | **Users**, **Groups** and **Service Accounts** sections only, to assign and unassign Console roles |
+| Project level of the Console | **IAM** section | **Users**, **Groups** and **Service Accounts** sections, to assign and unassign Console roles on the Project and its Environments |
+| Adding users to a Company | Invite or add them from the Company **Users** section | Add them to the tenant in Administration |
+| Authorization services | Console authorization services, with a `rond` sidecar that evaluates the policies | New services that use the same authorization as the other products of the Suite |
+
+### Identities and Companies
+
+Before, the Console kept its own users, groups, service accounts and Companies, apart from the rest of the Suite: for this reason the Console could not support [SCIM](/products/mia-platform-suite/scim_provisioning.md).
+
+After, users, groups and service accounts are centralized in [Platform Administration](/products/mia-platform-suite/rbac_management.md), and each Console Company is migrated into a tenant of its own. On-premises installations have a single organization, `default`, and every Company becomes a tenant in it. The users and groups that your Identity Provider provisions via SCIM reach the Console too.
+
+### Console CMS
+
+The **User Management** sections of the Console CMS are removed. Before, they let you create role bindings by hand and create custom Console roles from a subset of the Console permissions. After, users, groups, service accounts, roles, permissions and role assignments are all managed from Administration.
+
+The installation-wide CMS groups become **system roles** of the Console, which the Services chart seeds into RBAC Management and the migration assigns to the users who held the groups. You find them in the **Suite** section of Administration (see [System roles](/products/mia-platform-suite/rbac_management.md#suite-system-roles)):
+
+| CMS group | System role |
+|---|---|
+| `console_cms` | Console CMS (`urn:mia-platform-internal:role:console:console-cms`): access to the Console CMS |
+| `cmsmenu_admin` | CMS menu admin (`urn:mia-platform-internal:role:console:cmsmenu-admin`) |
+| `manage_projects_configurations` | Manage projects configurations (`urn:mia-platform-internal:role:console:manage-projects-configurations`) |
+| `manage_user_feedback` | Manage user feedback (`urn:mia-platform-internal:role:console:manage-user-feedback`) |
+| `marketplace_admin` | Marketplace admin (`urn:mia-platform-internal:role:console:marketplace-admin`) |
+| `manage_users` | Manage users (`urn:mia-platform-internal:role:console:manage-users`) |
+
+The Console super user becomes the **Console Super User** system role (`urn:mia-platform-internal:role:console:console-super-user`).
+
+### Custom Console roles
+
+Before, only a user in the `manage_users` group or a Console super user could create custom roles, in the CMS. A custom role was defined once for the whole installation, and then bound to specific users or groups on specific Console resources of a Company.
+
+After, custom Console roles belong to a tenant. A **Super Admin**, an **Organization Admin** or an **Administration tenant admin** creates them from the **Roles** page of the tenant in Administration, and then assigns them to users, groups and service accounts. A Company Owner cannot create or edit custom Console roles: in the Console they can only see which users have one.
+
+The migration creates every custom role that had bindings in the CMS in each tenant where those bindings existed, and carries over the bindings.
+
+### Creating a new Company
+
+The **Create Company** button and flow are removed from the Console and from the CMS. When you open the Console, the list of Companies shows exactly the tenants where you have at least one Console role, so a new Company starts as a new tenant in Administration:
+
+1. An Administration tenant admin, or a role with the same permissions, creates the tenant in Administration and adds you to it as a user.
+2. The tenant admin assigns you, from Administration, the **Company Owner** Console role on the tenant (scope **Entire tenant**).
+3. You open the Console: the new Company is in your list of Companies, with you as its Company Owner.
+4. The other users of the organization are always added to the tenant from Administration, by an Administration tenant admin: the Console cannot invite or add users.
+5. From the **Users**, **Groups** and **Service Accounts** sections of the Company and of its Projects, you assign the Console roles to the identities of the tenant, on the Company, on its Projects or on their Environments, with the role hierarchy checks you already know.
+
+### Where to assign the Console roles
+
+You can assign the Console roles in two places:
+
+- **In the Console (recommended)**: from the **Users**, **Groups** and **Service Accounts** sections of the Company and of the Project. The Console applies the hierarchy of its roles: on a Project you see the roles that the identities inherit from the Company, and you can give them a higher role on that Project or on one of its Environments, as before.
+- **In Administration**: an Administration tenant admin can assign the Console roles to users, groups and service accounts of the tenant. Administration does not check the hierarchy of the Console roles, so use it mainly for roles on the whole Company.
+
+In Administration, the scope of a Console role assignment says which Console resource it applies to:
+
+| Scope in Administration | Console resource |
+|---|---|
+| **Entire tenant** | The whole Company, as when you assign a role at Company level in the Console |
+| `/project/<projectId>` | A Project of the Company |
+| `/project/<projectId>/environment/<environmentId>` | An Environment of a Project |
+
+A group can currently be assigned a role only on the **Entire tenant** scope (see the [current limitations](/products/mia-platform-suite/rbac_management.md#current-limitations-v1522) of Administration).
+
+### Console sections at Company and Project level
+
+| Section | Before (default) | After (Centralized User Management) |
+|---|---|---|
+| Company **IAM** | Assign the roles of the Company identities | Removed |
+| Company **Users**, **Groups**, **Service Accounts** | Create, invite, manage and remove the identities of the Company (see [Identity and Access Management](/products/console/identity-and-access-management/index.md)) | List only the identities of the tenant of the Company. You cannot add or remove identities, which are added to the tenant in Administration: you assign and unassign the Console roles, and you also see the custom Console roles that are assigned to them |
+| Project **IAM** | Assign the roles of the identities on the Project and its Environments | Removed |
+| Project **Users**, **Groups**, **Service Accounts** | Not available | List the identities of the tenant of the Company, with the roles they inherit from the Company. You assign and unassign the Console roles on the Project and on its Environments, with the same role hierarchy checks as before |
+
+### Authorization services
+
+Before, the Console evaluated its policies with its own authorization services: `authorization-service`, `rbac-standalone` and a `rond` sidecar (`rbac-service`) next to the Console services.
+
+After, the Console uses the same authorization as the other products of the Suite: the Console chart deploys the `access-control` and `console-bff` services, which read identities and roles from RBAC Management, and stops deploying `authorization-service`, `rbac-standalone` and the `rond` sidecar.
 
 ## Requirements
 
