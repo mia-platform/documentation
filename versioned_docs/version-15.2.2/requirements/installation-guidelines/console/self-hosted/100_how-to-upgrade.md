@@ -37,6 +37,17 @@ The Chart version follows [semver](https://semver.org/) policy so any breaking c
 
 ## Console v15 - version upgrades
 
+### From 15.2.0-4 to 15.2.3-beta.2 (Mia-Platform v15.2.2 to v15.2.3)
+
+No manual action required: install the new chart version.
+
+Also note:
+
+- The chart adds the `centralizedUserManagement` block, used by **Centralized User Management**, a feature that will move the users, groups, service accounts and roles of the Console to Platform Administration. The block is disabled by default (`centralizedUserManagement.enabled: false`), and you do not need to set any of its keys: as long as it stays disabled, the chart does not deploy the services of the feature and your installation works as before. Keep it disabled unless you are enabling [Centralized User Management](/docs/15.2.3/requirements/installation-guidelines/console/self-hosted/centralized-user-management), a Preview feature: it requires a data migration and must be enabled together with the Services chart, following its procedure.
+- With `centralizedUserManagement.enabled: true`, the chart also deploys two images that are not in the bill of materials of the release notes, because the feature is disabled by default: `nexus.mia-platform.eu/platform/auth/access-control/ext-authz:0.5.0-nocache` (`access-control`) and `nexus.mia-platform.eu/platform/console/bff:0.1.0` (`console-bff`). If you mirror the images in your own registry, add them before you enable the feature.
+- The `api-gateway` serves the Console and the CMS from a single listener (ports `8080` and `8081`) and selects the CMS virtual host by the hostname of `configurations.cmsUrl`. Its Envoy configuration is now rendered from dedicated templates, and the config-shepherd init container has been removed. No values key has been removed.
+- The `api-gateway` now overwrites the request headers it sets, such as `miauserid` and `client-type`, instead of appending them to the ones received.
+
 ### From 15.1.0-4 to 15.2.0-4 (Mia-Platform v15.1.1 to v15.2.0)
 
 No manual action required: install the new chart version.

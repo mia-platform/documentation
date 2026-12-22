@@ -214,9 +214,9 @@ When enabled, the chart deploys the `access-control` and `console-bff` services,
 | Key | Default | Description |
 |---|---|---|
 | `centralizedUserManagement.enabled` | `false` | Enables Centralized User Management. |
-| `centralizedUserManagement.authzUrl` | `""` | RBAC Management gRPC endpoint (port `50051` of the `rbac-management` service of the Services chart), used by `access-control`. |
-| `centralizedUserManagement.rbacAuthzServiceUrl` | `""` | Optional gRPC endpoint for `access-control`. Defaults to `authzUrl`. |
-| `centralizedUserManagement.consoleBff.config.authzBaseUrl` | `""` | RBAC Management REST base URL (port `80` of the `rbac-management` service). Required, unless `authzUrl` serves the REST API too. |
+| `centralizedUserManagement.authzUrl` | `""` | URL of the Services homepage (the `url` of the Services chart), through which the Console reaches RBAC Management. Required when the feature is enabled, unless both keys below are set. |
+| `centralizedUserManagement.rbacAuthzServiceUrl` | `""` | Optional. Address of RBAC Management used by `access-control` to resolve the caller's context. Defaults to `authzUrl`. |
+| `centralizedUserManagement.consoleBff.config.authzBaseUrl` | `""` | Optional. RBAC Management REST base URL used by `console-bff`. Defaults to `<authzUrl>/api`. |
 | `centralizedUserManagement.consoleBff.config.serviceAccount.clientId` | `console-iam` | Keycloak client `console-bff` authenticates with. |
 | `centralizedUserManagement.consoleBff.config.serviceAccount.tokenAuthMethod` | `private_key_jwt` | One of `private_key_jwt`, `client_secret_post`, `client_secret_basic`. |
 | `centralizedUserManagement.accessControl.config.externalContext.authorization.clientId` | `console-access-control` | Keycloak client `access-control` authenticates with. |

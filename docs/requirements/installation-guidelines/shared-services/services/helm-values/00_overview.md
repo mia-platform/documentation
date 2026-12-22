@@ -24,7 +24,7 @@ This page describes all configurable values for the `services` chart. See `value
 | `consoleCentralizedUserManagement` | boolean | `false` | ❌ | Enables [Console Centralized User Management](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md), a Preview feature. With the seed hooks enabled, seeds the Console permissions, built-in roles and system roles into RBAC Management. With `false` (default) the Console keeps its own user management and Administration does not manage it. |
 | `products.console.enabled` | boolean | `true` | ❌ | Seeds the Console authorization resources and service accounts. The Console permissions and roles also require `consoleCentralizedUserManagement`. |
 
-The seeding runs through the `hooks.seedAuthzResources`, `hooks.seedSystemRoles`, `hooks.seedBuiltinGroups` and `hooks.seedServiceAccounts` hooks, all disabled by default. The `console-iam` system service account used by the Console is added through `hooks.seedServiceAccounts.extraData`: see [How to enable it](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md#2-services).
+The seeding runs through the `hooks.seedAuthzResources`, `hooks.seedSystemRoles`, `hooks.seedBuiltinGroups` and `hooks.seedServiceAccounts` hooks, all disabled by default. The `console-iam` service account used by the Console is part of the default `hooks.seedServiceAccounts.data`, seeded whatever the value of `consoleCentralizedUserManagement`: do not add it to `hooks.seedServiceAccounts.extraData`, where an entry already in `data` is rejected. See [How to enable it](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md#how-to-enable-it).
 
 ## IngressRoute (Traefik)
 
