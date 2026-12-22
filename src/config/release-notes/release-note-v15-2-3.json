@@ -22,6 +22,25 @@
     }
   },
   {
+    "title": "Console",
+    "icon": "console",
+    "defaultOpen": false,
+    "type": "versions",
+    "items": {
+      "newFeatures": [
+        {
+          "title": "Centralized User Management (Preview)",
+          "description": [
+            "Console Centralized User Management is available in **Preview**: the users, groups, service accounts and roles of the Console are managed in the Administration portal of the Mia-Platform Home, in one place with the other products of the Suite.",
+            "The feature is disabled by default and requires the Mia-Platform Home with its Administration portal. See [what stays the same and what changes](/docs/15.2.3/requirements/installation-guidelines/console/self-hosted/centralized-user-management#what-stays-the-same-and-what-changes) and [how to enable it in your installation](/docs/15.2.3/requirements/installation-guidelines/console/self-hosted/centralized-user-management#how-to-enable-it)."
+          ]
+        }
+      ],
+      "improvements": [],
+      "bugFixes": []
+    }
+  },
+  {
     "title": "Fast Data",
     "icon": "fast-data",
     "defaultOpen": false,

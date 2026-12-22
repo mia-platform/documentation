@@ -17,6 +17,15 @@ This page describes all configurable values for the `services` chart. See `value
 | `namespacePrefix` | string | `""` | ❌ | When set, prefixed (as `<namespacePrefix>-<name>`) to the names of the resources created by the chart, including the `rbac-management-keys` Secret, the image pull secret referenced by `global.imagePullSecret.name` and the TLS secret set in `ingressRoute.tls.secretName`. |
 | `aiServicesClientId` | string | `""` | ❌ | Keycloak client of AI Services (`ai-services-api`), used as token exchange target to call the AI Services gateway. Required when `adkBeApp.config.secretStoreBaseUrl` is set (that is, with the default `adkBeApp.config.aiGatewayEnabled: true`). |
 
+## Console Centralized User Management (Preview)
+
+| Key | Type | Default | Required | Description |
+|---|---|---|---|---|
+| `consoleCentralizedUserManagement` | boolean | `false` | ❌ | Enables [Console Centralized User Management](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md), a Preview feature. With the seed hooks enabled, seeds the Console permissions, built-in roles and system roles into RBAC Management. With `false` (default) the Console keeps its own user management and Administration does not manage it. |
+| `products.console.enabled` | boolean | `true` | ❌ | Seeds the Console authorization resources and service accounts. The Console permissions and roles also require `consoleCentralizedUserManagement`. |
+
+The seeding runs through the `hooks.seedAuthzResources`, `hooks.seedSystemRoles`, `hooks.seedBuiltinGroups` and `hooks.seedServiceAccounts` hooks, all disabled by default. The `console-iam` service account used by the Console is part of the default `hooks.seedServiceAccounts.data`, seeded whatever the value of `consoleCentralizedUserManagement`: do not add it to `hooks.seedServiceAccounts.extraData`, where an entry already in `data` is rejected. See [How to enable it](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md#how-to-enable-it).
+
 ## IngressRoute (Traefik)
 
 | Key | Type | Default | Required | Description |

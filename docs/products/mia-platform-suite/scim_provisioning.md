@@ -12,6 +12,10 @@ Mia-Platform supports the **automatic provisioning of users and groups** through
 Automatic provisioning via SCIM is available starting from Mia-Platform **v15.2.0**.
 :::
 
+:::note Console
+By default, SCIM provisioning does not apply to the Console, which manages its own users. With [Console Centralized User Management](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md) enabled (Preview), the users and groups provisioned in a tenant also apply to the Console Company linked to that tenant.
+:::
+
 ## How it works
 
 Without SCIM, users and groups of a tenant are created and managed manually from the Administration section: an admin invites users, organizes them into groups, and assigns roles to groups and users.

@@ -56,6 +56,17 @@ Console tenants and the tenants of the new products do not interact with each ot
 
 See organization's detail at [Manage users](/products/console/identity-and-access-management/manage-users.md).
 
+#### Console Centralized User Management (Preview)
+
+The behavior described above is the default. On-premises installations can enable **Console Centralized User Management**, a Preview feature protected by Helm chart flags, which brings the Console under Administration:
+
+- each Console Company is linked to a tenant, and the users, groups and service accounts of the Console are the ones of that tenant;
+- the Console roles, custom roles included, are viewed, created and assigned from the Administration section of the tenant;
+- users and groups provisioned via [SCIM](#automatic-provisioning-via-scim) also apply to the Console;
+- in the Console, users are no longer invited or removed: only the Console roles are assigned and unassigned.
+
+Without the flags, Console and Administration stay independent, as described above. See [what stays the same and what changes](/requirements/installation-guidelines/console/self-hosted/centralized-user-management.md#what-stays-the-same-and-what-changes) with Centralized User Management, and how to enable it.
+
 ### Catalog & AI Foundry
 
 Catalog and AI Foundry support a potentially unbounded set of roles, permissions, and groups, with maximum granularity for defining fine-grained access to resources. When adding a permission to a role, the admin must enhance granularity of the pre-configured roles, choosing between two kinds of permissions:
@@ -459,5 +470,7 @@ An Organization Admin can create it from the Administration UI, or a Super Admin
 
 ### Tenants of new products vs. Console: what is the difference, and how do they interact?
 
-Currently, tenants from new products and Console tenants do not interact with each other. The same limitation applies to RBAC roles: they cannot be managed from the Administration page on the home page for one from the other. See [Accessing the Administration section](#accessing-the-administration-section) above for more details.
+By default, tenants from new products and Console tenants do not interact with each other. The same limitation applies to RBAC roles: they cannot be managed from the Administration page on the home page for one from the other. See [Accessing the Administration section](#accessing-the-administration-section) above for more details.
+
+With [Console Centralized User Management](#console-centralized-user-management-preview) enabled (Preview), each Console Company is linked to a tenant, and its identities and roles are managed from Administration.
 
