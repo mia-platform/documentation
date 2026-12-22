@@ -31,7 +31,7 @@ What stays the same:
 - **The role assignment flow in the Console**: you still assign a Console role to a user, group or service account on a Company, a Project or an Environment, with the role hierarchy checks of the Console.
 - **The existing access**: the migration carries over the users, groups, service accounts and role bindings of every Company, so nobody loses or gains access when you turn the feature on.
 
-### At a glance
+What changes:
 
 | Topic | Before (default) | After (Centralized User Management) |
 |---|---|---|
