@@ -11,6 +11,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.4] 2026-12-22
+
+### Changed
+
+- Update `@mia-platform/custom-plugin-lib` to 8.1.3 and `js-yaml` to 4.3.3
+
+## [2.6.3] 2026-11-23
+
+### Fixed
+
+- Every API reading a CRUD Service export (e.g. `GET /appointments`, `GET /calendar`, `GET /calendar/count`, `GET /slots`, first available slot search, appointments and availabilities state changes, bulk deletes) hung until the gateway timeout (504) since 2.6.2: the HTTP client of `@mia-platform/custom-plugin-lib` 8.x sends `Accept: application/json`, so the CRUD Service export replied with a JSON array instead of NDJSON. Streamed calls now ask for `application/x-ndjson`
+- Reading an export stream now fails with an error instead of never answering when the stream cannot be parsed
+
 ## [2.6.2] 2026-11-09
 
 ### Security
