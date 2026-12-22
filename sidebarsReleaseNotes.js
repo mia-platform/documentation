@@ -8,6 +8,7 @@ export default {
       "link": {"type": "doc", "id": "v15-overview"},
       "items": [
         {"id": "versions", "type": "doc"},
+        {"id": "v15.2.3", "type": "doc", "label": "v15.2.3"},
         {"id": "v15.2.2", "type": "doc", "label": "v15.2.2"},
         {"id": "v15.2.1", "type": "doc", "label": "v15.2.1"},
         {"id": "v15.2.0", "type": "doc", "label": "v15.2.0"},
@@ -19,7 +20,7 @@ export default {
       ]
     },
     {
-      "id": "stable-versions",
+      "id": "versions-and-maintenance",
       "type": "doc"
     },
     {

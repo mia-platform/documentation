@@ -13,7 +13,7 @@ Mia-Platform version numbers consists of three, dot separated, parts: *MAJOR*.*M
 ## Release history
 
 This section lists all the Major versions released over time;
-for self-hosted installation read the [Stable version release policy](/release-notes/stable-versions) to find out which version are receiving official support.
+for self-hosted installation read [Versions and maintenance](/release-notes/versions-and-maintenance) to find out which versions are receiving official support.
 
 :::note
 Mia-Platform guarantees **security patches** for the two preceding versions to the current Major.
@@ -21,8 +21,8 @@ Mia-Platform guarantees **security patches** for the two preceding versions to t
 
 Release | Release Date |  End of Life Date
 -------| -------|-------
-v15 (current)| July 2026 | End of 2027
-v14| May 2025 | End of 2026
+v15 (current)| July 2026 | June 2029 (to be planned)
+v14| May 2025 | June 2028 (to be planned)
 v13| May 2024 | End of 2025
 v12| November 2023 | May 2025
 v11| May 2023 | End of 2024
