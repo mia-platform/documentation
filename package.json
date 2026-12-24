@@ -51,7 +51,7 @@
     "@docusaurus/types": "3.10.2",
     "@eslint/js": "^10",
     "@ianvs/prettier-plugin-sort-imports": "4.7.1",
-    "@inquirer/core": "^13.0.0",
+    "@inquirer/core": "^14.0.1",
     "@inquirer/prompts": "^9.0.0",
     "@types/semver": "^7",
     "eslint": "^10.16.0",

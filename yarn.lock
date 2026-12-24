@@ -3304,6 +3304,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@inquirer/core@npm:^14.0.1":
+  version: 14.0.1
+  resolution: "@inquirer/core@npm:14.0.1"
+  dependencies:
+    "@inquirer/ansi": "npm:^3.0.0"
+    "@inquirer/figures": "npm:^3.0.0"
+    "@inquirer/type": "npm:5.1.0"
+    cli-width: "npm:^4.1.0"
+    fast-string-width: "npm:^3.0.2"
+    fast-wrap-ansi: "npm:^0.2.0"
+    mute-stream: "npm:^4.0.0"
+    signal-exit: "npm:^4.1.0"
+  peerDependencies:
+    "@types/node": ">=18"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10/247d4d88ae3395773f56762235d472da4d841e811b31aeb6416f8d3b5baffe6a15abc2fc8dcb6c4541ae1b132118a6c96c1fd194a06d1d8ccc90866e6b3b2f5a
+  languageName: node
+  linkType: hard
+
 "@inquirer/editor@npm:^6.0.0":
   version: 6.0.0
   resolution: "@inquirer/editor@npm:6.0.0"
@@ -3483,6 +3504,18 @@ __metadata:
     "@types/node":
       optional: true
   checksum: 10/57d2355c850bc6d74e549b1e427b6983d472c0af4d1d61f8ed3b852db3e17685e1eefb79207979084e6ebfdd8d882af1af3ddec388a4e91d765701f4e3844f4d
+  languageName: node
+  linkType: hard
+
+"@inquirer/type@npm:5.1.0":
+  version: 5.1.0
+  resolution: "@inquirer/type@npm:5.1.0"
+  peerDependencies:
+    "@types/node": ">=18"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10/6d4f194cb497b3c48c5ff57ba8e21c10225407427971cd533def192b1da93ce3f64e53b0e01a44cb2aa35d8755c9f4d4efbdccf61b6f6513437a2edf61344a74
   languageName: node
   linkType: hard
 
@@ -11916,7 +11949,7 @@ __metadata:
     "@docusaurus/types": "npm:3.10.2"
     "@eslint/js": "npm:^10"
     "@ianvs/prettier-plugin-sort-imports": "npm:4.7.1"
-    "@inquirer/core": "npm:^13.0.0"
+    "@inquirer/core": "npm:^14.0.1"
     "@inquirer/prompts": "npm:^9.0.0"
     "@mdx-js/react": "npm:^3.0.0"
     "@mermaid-js/layout-elk": "npm:^1.0.2"
