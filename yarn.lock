@@ -291,9 +291,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@babel/eslint-parser@npm:^8.1.5":
-  version: 8.1.5
-  resolution: "@babel/eslint-parser@npm:8.1.5"
+"@babel/eslint-parser@npm:^8.1.8":
+  version: 8.1.8
+  resolution: "@babel/eslint-parser@npm:8.1.8"
   dependencies:
     eslint-scope: "npm:^9.1.0"
     eslint-visitor-keys: "npm:^5.0.0"
@@ -301,7 +301,7 @@ __metadata:
   peerDependencies:
     "@babel/core": ^8.0.0
     eslint: ^9.0.0 || ^10.0.0
-  checksum: 10/e255cf237fe1f69cfa65907434446dbde97e010fbf71b24c2d026cdd18d43a1a15c6ece8746fd5b68779567d1d1dda52c9b0cff4f9d87e7684a702cdea22cd8a
+  checksum: 10/5ab7777ab6e97798ce834bd1ed907eac9b1d49c18bfc12317207fefef7c06f8376e05af21f5deda5d3db8cf5ba1928cb7f1cbe03d13849e6127d792a052c81d7
   languageName: node
   linkType: hard
 
@@ -11939,7 +11939,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "mia-platform-docs@workspace:."
   dependencies:
-    "@babel/eslint-parser": "npm:^8.1.5"
+    "@babel/eslint-parser": "npm:^8.1.8"
     "@docusaurus/core": "npm:^3.10.2"
     "@docusaurus/faster": "npm:^3.10.2"
     "@docusaurus/module-type-aliases": "npm:^3.10.2"
