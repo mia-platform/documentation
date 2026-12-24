@@ -3736,19 +3736,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@mermaid-js/layout-elk@npm:^1.0.2":
-  version: 1.0.2
-  resolution: "@mermaid-js/layout-elk@npm:1.0.2"
+"@mermaid-js/layout-elk@npm:^13.0.0":
+  version: 13.0.0
+  resolution: "@mermaid-js/layout-elk@npm:13.0.0"
   dependencies:
-    d3: "npm:^7.9.0"
-    dagre-d3-es: "npm:7.0.14"
-    dayjs: "npm:^1.11.21"
-    dompurify: "npm:^3.4.17"
-    elkjs: "npm:^0.12.0"
-    katex: "npm:^0.18.0"
+    elkjs: "npm:0.12.0"
   peerDependencies:
-    mermaid: ^12.0.0
-  checksum: 10/a9d81aa67450955dffd5bea4368d9684b0ae019f9018b1e49d3300b856eea8b90149ea417762619346aa368e4676c6ce4cd8c8b60d121aa7fe5b16e4ffcc1fb7
+    "@mermaid-js/core": 13.0.0
+  checksum: 10/14a22f0398d14c0e9d26abb0d44d6cafd271090fe43362bf51d33977b2d19ed31fd8cf957f7fdbb9dfa9e099f1bd5279c7f74cefa2d1196e86837a6eb838af4b
   languageName: node
   linkType: hard
 
@@ -6963,13 +6958,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"commander@npm:^15.0.0":
-  version: 15.0.0
-  resolution: "commander@npm:15.0.0"
-  checksum: 10/a5dab1f5c3f1bf2ea19e8089f650f7fb65c3ed88e13ddde62e490d34b20057bcb2cd3de5b6ddc8aae93286083f8256ca0b812df842f574cbebe0e40f5b2f98f7
-  languageName: node
-  linkType: hard
-
 "commander@npm:^2.20.0":
   version: 2.20.3
   resolution: "commander@npm:2.20.3"
@@ -8207,7 +8195,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"dompurify@npm:^3.4.12, dompurify@npm:^3.4.17":
+"dompurify@npm:^3.4.12":
   version: 3.5.1
   resolution: "dompurify@npm:3.5.1"
   dependencies:
@@ -8299,10 +8287,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"elkjs@npm:^0.12.0":
-  version: 0.12.1
-  resolution: "elkjs@npm:0.12.1"
-  checksum: 10/2821902e3c1bf9bf73fa1f7393b7ba0a2252bb4c934f4731f197b0d3362852b953a16d0c3f6003e33ac30f78cc0c16a85ba9bf9d544fc0a1e8ef46ffb3adb811
+"elkjs@npm:0.12.0":
+  version: 0.12.0
+  resolution: "elkjs@npm:0.12.0"
+  checksum: 10/84337ad8d3800e7aa2951bd2feeb54bbef9eb653bf0abadad372c32b8ab44f9ec761f9f06d13ad31c42639e548bc39f556c90fa45837cbabe2941ebafdefd21d
   languageName: node
   linkType: hard
 
@@ -11113,17 +11101,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"katex@npm:^0.18.0":
-  version: 0.18.10
-  resolution: "katex@npm:0.18.10"
-  dependencies:
-    commander: "npm:^15.0.0"
-  bin:
-    katex: cli.js
-  checksum: 10/cf3349b390754b588a64739e8518400fd5050742af14413c85057144a815021b395bb1e163ff307d3fc0e072a9561da79710cc8e2cff51d964fee8879cc17c7a
-  languageName: node
-  linkType: hard
-
 "keyv@npm:^4.5.3":
   version: 4.5.4
   resolution: "keyv@npm:4.5.4"
@@ -11900,7 +11877,7 @@ __metadata:
     "@inquirer/core": "npm:^14.0.1"
     "@inquirer/prompts": "npm:^10.0.1"
     "@mdx-js/react": "npm:^3.0.0"
-    "@mermaid-js/layout-elk": "npm:^1.0.2"
+    "@mermaid-js/layout-elk": "npm:^13.0.0"
     "@mia-platform/console-types": "npm:^0.42.1"
     "@types/semver": "npm:^7"
     clsx: "npm:^2.0.0"
