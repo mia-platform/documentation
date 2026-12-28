@@ -92,4 +92,4 @@ To make understanding our bug fix policy easier, here's some definitions.
 
 * Can contain bug fixes, stability and performance improvements. Depending on the nature of the bug fixes they may introduce minor changes to existing features, but do not include new features or high risk changes, so can be adopted quickly
 
-* We recommend regularly upgrading to the latest bug fix release for your current version. These were previously referred to as 'maintenance' releases by most products.
+* We recommend regularly upgrading to the latest bug fix release for your current version. These were previously referred to as 'maintenance' releases by most products. For production installations, use the latest GA patch. For v15.2, see [Patches after v15.2.3](/release-notes/versions-and-maintenance#patches-after-v1523).
