@@ -9,6 +9,8 @@ import VersionsMaintenance from "@site/src/config/versions-maintenance.json";
 
 :::info
 Starting from **November 19th, 2026**, Mia-Platform follows the release and maintenance process described in this page, which replaces the previous stable versions.
+
+**Exception for v15.2**: v15.2.3 is the last planned v15 release for production, on both PaaS and On-Premises. See [Patches after v15.2.3](#patches-after-v1523).
 :::
 
 Mia-Platform releases two main versions every year:
@@ -24,7 +26,7 @@ Each Major and Fall release goes through the following stages:
 
 | Stage | What it means |
 | --- | --- |
-| **Preview** | The release is published with its official documentation, marked with a *Preview* badge. Use it to explore new features, not in production. |
+| **Preview** | The release is published with its official documentation, marked with a *Preview* badge. Use it to explore new features, not in production. After v15.2.3, v15.2 patches with bug fixes, improvements and small features are also released in Preview only. |
 | **GA (General Availability)** | The release is promoted to production and becomes the default version of the documentation. It is the version we recommend for production installations and upgrades. |
 
 After GA, a release receives patch versions (for example v16.0.1, v16.0.2, ...) for as long as it is in maintenance, as described below.
@@ -35,7 +37,7 @@ After GA, a release receives patch versions (for example v16.0.1, v16.0.2, ...) 
 
 The **latest GA release**, Major or Fall, is in the **Active** phase.
 
-During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include bug fixes, improvements and small features with a limited impact.
+During this phase it receives continuous updates through patch versions, released potentially every two weeks. Patches include bug fixes, improvements and small features with a limited impact. v15.2 is an exception: see [Patches after v15.2.3](#patches-after-v1523).
 
 The Active phase moves from one release to the next:
 
@@ -45,8 +47,19 @@ The Active phase moves from one release to the next:
 When a release leaves the Active phase, it enters Maintenance.
 
 :::tip
-Always keep your installation on the latest patch of the release in the Active phase.
+Always keep your production installation on the latest GA patch of the release in the Active phase. For v15.2, this is v15.2.3 or, if available, a later GA security patch.
 :::
+
+### Patches after v15.2.3
+
+v15.2.3 is the last planned v15 release for production, on both PaaS and On-Premises. The next planned production release is v16.0, expected on June 17, 2027.
+
+Until then, v15.2 patches are released as follows:
+
+- **Bug fixes, improvements and small features** are released in Preview only. Use them to try out upcoming changes, not in production environments.
+- **Critical security fixes** are still released as GA patches, for both PaaS and On-Premises.
+
+From v16.0 onwards, the standard patch process applies again.
 
 ### Maintenance
 
@@ -79,6 +92,8 @@ The table reports the same versions with their dates.
 
 <GanttChart config={VersionsMaintenance} renderAs="table" />
 
+v15.2.x stays Active until v16.0 reaches GA. After v15.2.3, only critical security fixes are released as GA patches.
+
 :::info
 Dates may change. More precise dates will be reported in this page as each transition approaches.
 :::
@@ -89,4 +104,4 @@ Until November 19th, 2026, Mia-Platform published a stable version every quarter
 
 The concept of stable version has been replaced by **GA**: the latest GA is the version we recommend and the one you see by default in the documentation. Instead of a single quarterly window, maintenance now follows the phases described above: **Active** for the latest GA release, **Maintenance** for the Major of the current year after the Fall GA and for the two previous Major versions.
 
-If you are currently on a stable version, upgrade to the latest patch of the release in the Active phase.
+If you are currently on a stable version, upgrade to the latest GA patch of the release in the Active phase.
