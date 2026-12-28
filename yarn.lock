@@ -3304,6 +3304,27 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@inquirer/core@npm:^14.0.2":
+  version: 14.0.2
+  resolution: "@inquirer/core@npm:14.0.2"
+  dependencies:
+    "@inquirer/ansi": "npm:^3.0.0"
+    "@inquirer/figures": "npm:^3.0.0"
+    "@inquirer/type": "npm:5.1.0"
+    cli-width: "npm:^4.1.0"
+    fast-string-width: "npm:^3.0.2"
+    fast-wrap-ansi: "npm:^0.2.0"
+    mute-stream: "npm:^4.0.0"
+    signal-exit: "npm:^4.1.0"
+  peerDependencies:
+    "@types/node": ">=18"
+  peerDependenciesMeta:
+    "@types/node":
+      optional: true
+  checksum: 10/a186b27d00d330f1c8cbd441e8d7e4e1394ed6c95701ef0aff5d21ee3fc90e0b11764bfb8b4fca3011f58833db0312a3e374007562a6ca65dee1d1408569df3a
+  languageName: node
+  linkType: hard
+
 "@inquirer/editor@npm:^7.0.1":
   version: 7.0.1
   resolution: "@inquirer/editor@npm:7.0.1"
@@ -11910,7 +11931,7 @@ __metadata:
     "@docusaurus/types": "npm:3.10.2"
     "@eslint/js": "npm:^10"
     "@ianvs/prettier-plugin-sort-imports": "npm:4.7.1"
-    "@inquirer/core": "npm:^14.0.1"
+    "@inquirer/core": "npm:^14.0.2"
     "@inquirer/prompts": "npm:^10.0.1"
     "@mdx-js/react": "npm:^3.0.0"
     "@mermaid-js/layout-elk": "npm:^1.0.2"
